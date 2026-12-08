@@ -128,8 +128,10 @@ SECRET_KEY=your-random-32-char-secret
 ### 2. Start all services
 
 ```bash
-docker compose up
+docker compose up --build
 ```
+
+> **Note:** Always use `--build` after pulling new code — Docker caches images and won't pick up Python changes otherwise. Use `docker compose down -v` first to also wipe the database volume if migrations changed.
 
 This starts 5 services in order:
 1. `postgres` — database
