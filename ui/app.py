@@ -104,6 +104,7 @@ resume_file = st.file_uploader("Upload PDF resume", type=["pdf"])
 resume_text = st.text_area("Or paste resume text", height=150)
 
 if st.button("Upload & Enrich Resume"):
+    r = None
     if not st.session_state.job_id:
         st.error("Parse a job first.")
     elif resume_file:
