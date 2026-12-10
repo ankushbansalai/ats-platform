@@ -39,7 +39,10 @@ async def create_resume(
     if not raw_text.strip():
         raise HTTPException(status_code=422, detail="Could not extract text from resume")
 
-    enriched_data = enrich_resume(raw_text)
+    try:
+        enriched_data = enrich_resume(raw_text)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Failed to enrich resume: {exc}")
 
     resume = Resume(
         user_id=current_user.id,

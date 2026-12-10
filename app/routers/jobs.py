@@ -23,7 +23,12 @@ async def create_job(
     if not body.text and not body.url:
         raise HTTPException(status_code=400, detail="Provide either text or url")
 
-    raw_text, parsed_data = parse_job(text=body.text, url=body.url)
+    try:
+        raw_text, parsed_data = parse_job(text=body.text, url=body.url)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Failed to parse job posting: {exc}")
 
     job = Job(
         user_id=current_user.id,
