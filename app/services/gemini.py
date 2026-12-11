@@ -6,7 +6,7 @@ from google.genai.errors import ClientError, ServerError
 
 from app.config import settings
 
-MODEL = "gemini-2.0-flash-lite"
+MODEL = "gemini-3.5-flash-lite"
 
 _client = None
 
