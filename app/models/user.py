@@ -20,3 +20,4 @@ class User(Base):
     jobs: Mapped[list["Job"]] = relationship("Job", back_populates="user")  # noqa: F821
     resumes: Mapped[list["Resume"]] = relationship("Resume", back_populates="user")  # noqa: F821
     scores: Mapped[list["Score"]] = relationship("Score", back_populates="user")  # noqa: F821
+    score_feedbacks: Mapped[list["ScoreFeedback"]] = relationship("ScoreFeedback", back_populates="user")  # noqa: F821

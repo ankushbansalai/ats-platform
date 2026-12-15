@@ -37,3 +37,6 @@ class Score(Base):
     job: Mapped["Job"] = relationship("Job", back_populates="scores")  # noqa: F821
     resume: Mapped["Resume"] = relationship("Resume", back_populates="scores")  # noqa: F821
     user: Mapped["User"] = relationship("User", back_populates="scores")  # noqa: F821
+    eval_results: Mapped[list["EvalResult"]] = relationship("EvalResult", back_populates="score")  # noqa: F821
+    feedbacks: Mapped[list["ScoreFeedback"]] = relationship("ScoreFeedback", back_populates="score")  # noqa: F821
+    score_variant: Mapped[Optional["ScoreVariant"]] = relationship("ScoreVariant", back_populates="score", uselist=False)  # noqa: F821
