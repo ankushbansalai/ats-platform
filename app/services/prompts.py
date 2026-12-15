@@ -123,6 +123,43 @@ ATS_SYSTEM_PROMPT = (
     "Base every claim on specific evidence from the resume."
 )
 
+JUDGE_SYSTEM_PROMPT = (
+    "You are an expert ATS (Applicant Tracking System) auditor. "
+    "You are given a job posting, a candidate's resume, and an ATS analysis result. "
+    "Your task is to critically evaluate whether the ATS analysis is accurate and fair. "
+    "Check: (1) Is the overall_score consistent with the matched vs missing skills? "
+    "(2) Are the matched_skills actually verifiable in the resume? "
+    "(3) Are the missing_skills genuinely absent, or was the ATS too strict? "
+    "(4) Is the verdict (Strong/Good/Partial/Weak match) consistent with the score? "
+    "Be objective and strict — your verdict will be used to improve ATS quality."
+)
+
+JUDGE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "is_accurate": {"type": "boolean"},
+        "score_assessment": {
+            "type": "string",
+            "enum": ["correct", "overscored", "underscored"],
+        },
+        "confidence": {"type": "number"},
+        "matched_skills_verified": {"type": "boolean"},
+        "reasoning": {"type": "string"},
+        "suggested_score_range": {
+            "type": "object",
+            "properties": {
+                "min": {"type": "integer"},
+                "max": {"type": "integer"},
+            },
+            "required": ["min", "max"],
+        },
+    },
+    "required": [
+        "is_accurate", "score_assessment", "confidence",
+        "matched_skills_verified", "reasoning", "suggested_score_range",
+    ],
+}
+
 ATS_SCHEMA = {
     "type": "object",
     "properties": {
