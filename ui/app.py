@@ -65,8 +65,54 @@ def _render_ats(result: dict):
     st.info(result.get("recommendation", ""))
 
 
+def _render_feedback_and_judge(score_id: str, token: str):
+    st.divider()
+    st.subheader("Rate this result")
+    fb_col1, fb_col2 = st.columns(2)
+    if fb_col1.button("👍 Accurate", key=f"thumbs_up_{score_id}"):
+        r = api("POST", f"/scores/{score_id}/feedback", token=token, json={"is_positive": True})
+        if r.status_code == 200:
+            st.success("Thanks for the feedback!")
+        else:
+            st.error(_err(r, "Could not save feedback"))
+    if fb_col2.button("👎 Inaccurate", key=f"thumbs_down_{score_id}"):
+        r = api("POST", f"/scores/{score_id}/feedback", token=token, json={"is_positive": False})
+        if r.status_code == 200:
+            st.success("Thanks for the feedback!")
+        else:
+            st.error(_err(r, "Could not save feedback"))
+
+    st.divider()
+    if st.button("🤖 Run AI Judge", key=f"judge_{score_id}"):
+        with st.spinner("Asking AI judge to audit this result..."):
+            r = api("POST", f"/scores/{score_id}/judge", token=token)
+            if r.status_code != 202:
+                st.error(_err(r, "Could not start AI judge"))
+            else:
+                for _ in range(20):
+                    time.sleep(3)
+                    poll = api("GET", f"/scores/{score_id}/eval", token=token)
+                    if poll.status_code == 200:
+                        v = poll.json()
+                        accurate_icon = "✅" if v["is_accurate"] else "❌"
+                        assessment_color = {"correct": "green", "overscored": "orange", "underscored": "red"}.get(
+                            v["score_assessment"], "blue"
+                        )
+                        st.markdown(
+                            f"### AI Judge: {accurate_icon} :{assessment_color}[{v['score_assessment'].title()}]"
+                        )
+                        st.markdown(
+                            f"**Confidence:** {int(v['confidence'] * 100)}% | "
+                            f"**Suggested range:** {v['suggested_score_min']}–{v['suggested_score_max']}"
+                        )
+                        st.info(v["reasoning"])
+                        break
+                else:
+                    st.warning("Judge is taking longer than expected. Try refreshing.")
+
+
 # ── Session defaults ────────────────────────────────────────────────────────
-for key in ("token", "job_id", "job_data", "resume_id"):
+for key in ("token", "job_id", "job_data", "resume_id", "score_id", "score_result"):
     if key not in st.session_state:
         st.session_state[key] = None
 
@@ -202,8 +248,9 @@ if st.session_state.job_id and st.session_state.resume_id:
                 poll_data = poll.json()
                 if poll_data["status"] == "completed":
                     progress.progress(100)
-                    st.success("Scoring complete!")
-                    _render_ats(poll_data["result"])
+                    st.session_state.score_id = score_id
+                    st.session_state.score_result = poll_data["result"]
+                    st.rerun()
                     break
                 elif poll_data["status"] == "failed":
                     st.error("Scoring failed. Please try again.")
@@ -212,3 +259,19 @@ if st.session_state.job_id and st.session_state.resume_id:
                 st.warning("Scoring is taking longer than expected. Refresh and check /scores/{id} manually.")
 else:
     st.info("Complete Steps 1 and 2 to run ATS scoring.")
+
+# ── Results (persist across button clicks) ───────────────────────────────────
+if st.session_state.score_result:
+    st.divider()
+    st.success("Scoring complete!")
+    _render_ats(st.session_state.score_result)
+    score_id = st.session_state.score_id
+    variant_r = api("GET", f"/scores/{score_id}/variant", token=token)
+    if variant_r.status_code == 200:
+        v = variant_r.json()
+        st.caption(
+            f"🧪 Experiment variant: **{v['variant']}** "
+            f"| Prompt: `{v['prompt_name']}` "
+            f"| Experiment: `{v['experiment_id'][:8]}...`"
+        )
+    _render_feedback_and_judge(score_id, token)
