@@ -1,0 +1,988 @@
+[
+  {
+    "id": "golden_001",
+    "description": "Senior Python Engineer — Strong Match",
+    "job_data": {
+      "role": "Senior Python Engineer",
+      "company": "TechCorp",
+      "seniority": "Senior",
+      "required_skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "Kubernetes"],
+      "nice_to_have_skills": ["Redis", "Celery", "AWS"],
+      "summary": "Build and maintain high-throughput data APIs using Python and FastAPI"
+    },
+    "resume_data": {
+      "current_title": "Senior Software Engineer",
+      "career_level": "Senior",
+      "total_years_experience": 7,
+      "work_history": [
+        {"title": "Senior SWE", "company": "DataCo", "start_year": 2021, "end_year": 2024, "skills_used": ["Python", "FastAPI", "PostgreSQL", "Docker"]},
+        {"title": "SWE", "company": "WebCo", "start_year": 2017, "end_year": 2021, "skills_used": ["Python", "Django", "MySQL"]}
+      ],
+      "skill_recency": [
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "DataCo"},
+        {"skill": "FastAPI", "last_used_year": 2024, "recency_bucket": "current", "evidence": "DataCo"},
+        {"skill": "PostgreSQL", "last_used_year": 2024, "recency_bucket": "current", "evidence": "DataCo"},
+        {"skill": "Docker", "last_used_year": 2024, "recency_bucket": "current", "evidence": "DataCo"},
+        {"skill": "Kubernetes", "last_used_year": 2023, "recency_bucket": "current", "evidence": "DataCo"}
+      ],
+      "inferred_skills": ["REST APIs", "SQL", "Git"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 88,
+      "verdict": "Strong match",
+      "skills_score": 90,
+      "experience_score": 85,
+      "seniority_score": 90,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "7 years experience"},
+        {"skill": "FastAPI", "match_type": "exact", "recency": "current", "evidence": "DataCo since 2021"},
+        {"skill": "PostgreSQL", "match_type": "exact", "recency": "current", "evidence": "DataCo"},
+        {"skill": "Docker", "match_type": "exact", "recency": "current", "evidence": "DataCo"},
+        {"skill": "Kubernetes", "match_type": "exact", "recency": "current", "evidence": "DataCo"}
+      ],
+      "missing_skills": [],
+      "stale_skills": [],
+      "seniority_analysis": "7 years experience aligns perfectly with Senior level",
+      "experience_summary": "Strong Python and API development background",
+      "keyword_gaps": [],
+      "strengths": ["All required skills present and current", "Senior-level experience"],
+      "gaps": [],
+      "cover_letter_hints": ["Highlight high-throughput API work at DataCo"],
+      "recommendation": "Strong recommendation to proceed"
+    },
+    "expected_score_min": 80,
+    "expected_score_max": 95,
+    "expected_verdict": "Strong match",
+    "expected_judge_accurate": true
+  },
+  {
+    "id": "golden_002",
+    "description": "Junior Frontend Dev — Weak Match for Senior ML Engineer",
+    "job_data": {
+      "role": "Senior ML Engineer",
+      "company": "AIStartup",
+      "seniority": "Senior",
+      "required_skills": ["Python", "PyTorch", "TensorFlow", "MLflow", "Kubernetes"],
+      "nice_to_have_skills": ["Spark", "Scala", "AWS SageMaker"],
+      "summary": "Build and deploy ML models at scale"
+    },
+    "resume_data": {
+      "current_title": "Junior Frontend Developer",
+      "career_level": "Entry",
+      "total_years_experience": 1,
+      "work_history": [
+        {"title": "Junior Frontend Dev", "company": "AgencyCo", "start_year": 2023, "end_year": 2024, "skills_used": ["JavaScript", "React", "CSS", "HTML"]}
+      ],
+      "skill_recency": [
+        {"skill": "JavaScript", "last_used_year": 2024, "recency_bucket": "current", "evidence": "AgencyCo"},
+        {"skill": "React", "last_used_year": 2024, "recency_bucket": "current", "evidence": "AgencyCo"}
+      ],
+      "inferred_skills": ["HTML", "CSS", "Git"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 12,
+      "verdict": "Weak match",
+      "skills_score": 8,
+      "experience_score": 10,
+      "seniority_score": 15,
+      "matched_skills": [],
+      "missing_skills": ["Python", "PyTorch", "TensorFlow", "MLflow", "Kubernetes"],
+      "stale_skills": [],
+      "seniority_analysis": "Entry-level candidate for Senior role — 6+ year gap",
+      "experience_summary": "Frontend web development with no ML exposure",
+      "keyword_gaps": ["machine learning", "deep learning", "model training", "inference"],
+      "strengths": ["Some programming experience"],
+      "gaps": ["No ML skills", "No Python", "No cloud ML platforms", "Insufficient seniority"],
+      "cover_letter_hints": ["Would need significant upskilling — not recommended"],
+      "recommendation": "Not recommended — significant skill and seniority gap"
+    },
+    "expected_score_min": 5,
+    "expected_score_max": 25,
+    "expected_verdict": "Weak match",
+    "expected_judge_accurate": true
+  },
+  {
+    "id": "golden_003",
+    "description": "Mid Backend Engineer — Good Match for Backend Role",
+    "job_data": {
+      "role": "Backend Engineer",
+      "company": "FinTech Inc",
+      "seniority": "Mid",
+      "required_skills": ["Python", "Django", "PostgreSQL", "REST APIs"],
+      "nice_to_have_skills": ["Celery", "Redis", "Docker"],
+      "summary": "Build financial data APIs using Python and Django"
+    },
+    "resume_data": {
+      "current_title": "Software Engineer",
+      "career_level": "Mid",
+      "total_years_experience": 4,
+      "work_history": [
+        {"title": "SWE", "company": "PayCo", "start_year": 2020, "end_year": 2024, "skills_used": ["Python", "Django", "PostgreSQL", "Redis", "Celery"]}
+      ],
+      "skill_recency": [
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "PayCo"},
+        {"skill": "Django", "last_used_year": 2024, "recency_bucket": "current", "evidence": "PayCo"},
+        {"skill": "PostgreSQL", "last_used_year": 2024, "recency_bucket": "current", "evidence": "PayCo"},
+        {"skill": "Redis", "last_used_year": 2024, "recency_bucket": "current", "evidence": "PayCo"},
+        {"skill": "Celery", "last_used_year": 2024, "recency_bucket": "current", "evidence": "PayCo"}
+      ],
+      "inferred_skills": ["REST APIs", "SQL", "Git"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 82,
+      "verdict": "Good match",
+      "skills_score": 85,
+      "experience_score": 80,
+      "seniority_score": 80,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "PayCo"},
+        {"skill": "Django", "match_type": "exact", "recency": "current", "evidence": "PayCo"},
+        {"skill": "PostgreSQL", "match_type": "exact", "recency": "current", "evidence": "PayCo"},
+        {"skill": "REST APIs", "match_type": "inferred", "recency": "current", "evidence": "API work at PayCo"},
+        {"skill": "Celery", "match_type": "exact", "recency": "current", "evidence": "PayCo"},
+        {"skill": "Redis", "match_type": "exact", "recency": "current", "evidence": "PayCo"}
+      ],
+      "missing_skills": [],
+      "stale_skills": [],
+      "seniority_analysis": "4 years matches Mid-level well",
+      "experience_summary": "Strong fintech backend Python experience",
+      "keyword_gaps": [],
+      "strengths": ["All required skills covered", "Nice-to-haves also present"],
+      "gaps": [],
+      "cover_letter_hints": ["Emphasize fintech domain experience"],
+      "recommendation": "Good recommendation — strong skill alignment"
+    },
+    "expected_score_min": 75,
+    "expected_score_max": 90,
+    "expected_verdict": "Good match",
+    "expected_judge_accurate": true
+  },
+  {
+    "id": "golden_004",
+    "description": "DevOps Engineer — Partial Match for ML Platform Role",
+    "job_data": {
+      "role": "ML Platform Engineer",
+      "company": "MLPlatformCo",
+      "seniority": "Senior",
+      "required_skills": ["Kubernetes", "Python", "MLflow", "Kubeflow", "Terraform"],
+      "nice_to_have_skills": ["PyTorch", "Spark", "Airflow"],
+      "summary": "Build and maintain ML infrastructure and training pipelines"
+    },
+    "resume_data": {
+      "current_title": "Senior DevOps Engineer",
+      "career_level": "Senior",
+      "total_years_experience": 6,
+      "work_history": [
+        {"title": "Senior DevOps", "company": "CloudCo", "start_year": 2019, "end_year": 2024, "skills_used": ["Kubernetes", "Terraform", "Python", "Docker", "CI/CD"]}
+      ],
+      "skill_recency": [
+        {"skill": "Kubernetes", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CloudCo"},
+        {"skill": "Terraform", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CloudCo"},
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CloudCo"},
+        {"skill": "Docker", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CloudCo"}
+      ],
+      "inferred_skills": ["CI/CD", "Infrastructure as Code", "Linux"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 55,
+      "verdict": "Partial match",
+      "skills_score": 50,
+      "experience_score": 65,
+      "seniority_score": 75,
+      "matched_skills": [
+        {"skill": "Kubernetes", "match_type": "exact", "recency": "current", "evidence": "CloudCo"},
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "CloudCo"},
+        {"skill": "Terraform", "match_type": "exact", "recency": "current", "evidence": "CloudCo"}
+      ],
+      "missing_skills": ["MLflow", "Kubeflow"],
+      "stale_skills": [],
+      "seniority_analysis": "Senior DevOps with transferable infra skills, missing ML tooling",
+      "experience_summary": "Strong infrastructure background, no direct ML platform experience",
+      "keyword_gaps": ["MLflow", "Kubeflow", "ML pipelines"],
+      "strengths": ["Kubernetes and Terraform expertise", "Senior-level experience"],
+      "gaps": ["No MLflow experience", "No Kubeflow experience", "Limited ML domain knowledge"],
+      "cover_letter_hints": ["Highlight transferable K8s and infra skills", "Mention willingness to learn ML tooling"],
+      "recommendation": "Partial match — strong infra but missing ML tooling"
+    },
+    "expected_score_min": 45,
+    "expected_score_max": 65,
+    "expected_verdict": "Partial match",
+    "expected_judge_accurate": true
+  },
+  {
+    "id": "golden_005",
+    "description": "Data Scientist — Good Match for Analytics Engineer",
+    "job_data": {
+      "role": "Analytics Engineer",
+      "company": "DataDriven LLC",
+      "seniority": "Mid",
+      "required_skills": ["SQL", "Python", "dbt", "Snowflake", "Data Modeling"],
+      "nice_to_have_skills": ["Looker", "Airflow", "Tableau"],
+      "summary": "Build and maintain analytics data models for business intelligence"
+    },
+    "resume_data": {
+      "current_title": "Data Scientist",
+      "career_level": "Mid",
+      "total_years_experience": 4,
+      "work_history": [
+        {"title": "Data Scientist", "company": "RetailCo", "start_year": 2020, "end_year": 2024, "skills_used": ["Python", "SQL", "Snowflake", "Tableau", "dbt"]}
+      ],
+      "skill_recency": [
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "RetailCo"},
+        {"skill": "SQL", "last_used_year": 2024, "recency_bucket": "current", "evidence": "RetailCo"},
+        {"skill": "Snowflake", "last_used_year": 2024, "recency_bucket": "current", "evidence": "RetailCo"},
+        {"skill": "dbt", "last_used_year": 2024, "recency_bucket": "current", "evidence": "RetailCo"},
+        {"skill": "Tableau", "last_used_year": 2024, "recency_bucket": "current", "evidence": "RetailCo"}
+      ],
+      "inferred_skills": ["Data Modeling", "ETL", "Statistical Analysis"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 80,
+      "verdict": "Good match",
+      "skills_score": 85,
+      "experience_score": 75,
+      "seniority_score": 78,
+      "matched_skills": [
+        {"skill": "SQL", "match_type": "exact", "recency": "current", "evidence": "RetailCo"},
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "RetailCo"},
+        {"skill": "dbt", "match_type": "exact", "recency": "current", "evidence": "RetailCo"},
+        {"skill": "Snowflake", "match_type": "exact", "recency": "current", "evidence": "RetailCo"},
+        {"skill": "Data Modeling", "match_type": "inferred", "recency": "current", "evidence": "dbt + SQL work"},
+        {"skill": "Tableau", "match_type": "exact", "recency": "current", "evidence": "RetailCo"}
+      ],
+      "missing_skills": [],
+      "stale_skills": [],
+      "seniority_analysis": "4 years as Data Scientist transfers well to Analytics Engineer",
+      "experience_summary": "Strong analytics stack experience with all key tools",
+      "keyword_gaps": [],
+      "strengths": ["All required skills present", "Nice-to-haves (Tableau) covered"],
+      "gaps": ["Role transition — analytics engineering vs data science focus"],
+      "cover_letter_hints": ["Emphasize dbt and data modeling work over ML"],
+      "recommendation": "Good match — strong analytics stack alignment"
+    },
+    "expected_score_min": 72,
+    "expected_score_max": 88,
+    "expected_verdict": "Good match",
+    "expected_judge_accurate": true
+  },
+  {
+    "id": "golden_006",
+    "description": "Mid Backend Engineer — 2-Year Career Gap Returning to Market",
+    "job_data": {
+      "role": "Backend Engineer",
+      "company": "ResumeStartup",
+      "seniority": "Mid",
+      "required_skills": ["Python", "Django", "PostgreSQL", "REST APIs"],
+      "nice_to_have_skills": ["Docker", "Redis", "AWS"],
+      "summary": "Build backend services using Python and Django for a fast-growing startup"
+    },
+    "resume_data": {
+      "current_title": "Software Engineer (returning from career break)",
+      "career_level": "Mid",
+      "total_years_experience": 5,
+      "work_history": [
+        {
+          "title": "Software Engineer",
+          "company": "DevCo",
+          "start_year": 2017,
+          "end_year": 2022,
+          "skills_used": ["Python", "Django", "PostgreSQL", "REST APIs", "Docker"]
+        },
+        {
+          "title": "Career Break",
+          "company": "N/A",
+          "start_year": 2022,
+          "end_year": 2024,
+          "skills_used": []
+        }
+      ],
+      "skill_recency": [
+        {"skill": "Python", "last_used_year": 2022, "recency_bucket": "recent", "evidence": "DevCo (ended 2022)"},
+        {"skill": "Django", "last_used_year": 2022, "recency_bucket": "recent", "evidence": "DevCo (ended 2022)"},
+        {"skill": "PostgreSQL", "last_used_year": 2022, "recency_bucket": "recent", "evidence": "DevCo (ended 2022)"},
+        {"skill": "Docker", "last_used_year": 2022, "recency_bucket": "recent", "evidence": "DevCo (ended 2022)"}
+      ],
+      "inferred_skills": ["REST APIs", "SQL", "Git"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 59,
+      "verdict": "Partial match",
+      "skills_score": 65,
+      "experience_score": 50,
+      "seniority_score": 60,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "exact", "recency": "recent", "evidence": "DevCo 2017-2022"},
+        {"skill": "Django", "match_type": "exact", "recency": "recent", "evidence": "DevCo 2017-2022"},
+        {"skill": "PostgreSQL", "match_type": "exact", "recency": "recent", "evidence": "DevCo 2017-2022"},
+        {"skill": "REST APIs", "match_type": "inferred", "recency": "recent", "evidence": "DevCo API work 2017-2022"}
+      ],
+      "missing_skills": [],
+      "stale_skills": [],
+      "seniority_analysis": "5 years experience pre-break; skills are recent but gap reduces confidence",
+      "experience_summary": "Solid backend Python experience with a 2-year career break",
+      "keyword_gaps": [],
+      "strengths": ["All required skills present pre-break", "Solid 5-year track record"],
+      "gaps": ["2-year career gap means skills unused since 2022", "No recent project evidence"],
+      "cover_letter_hints": ["Address the career break proactively", "Highlight self-study or projects during gap if any"],
+      "recommendation": "Partial match — solid skill history but career gap warrants screening call"
+    },
+    "expected_score_min": 45,
+    "expected_score_max": 70,
+    "expected_verdict": "Partial match",
+    "expected_judge_accurate": true,
+    "required_evidence_tokens": ["DevCo"]
+  },
+  {
+    "id": "golden_007",
+    "description": "Overqualified — Staff Engineer Applying for Mid-Level Backend Role",
+    "job_data": {
+      "role": "Backend Engineer",
+      "company": "GrowthCo",
+      "seniority": "Mid",
+      "required_skills": ["Python", "Django", "PostgreSQL", "REST APIs"],
+      "nice_to_have_skills": ["Docker", "Kubernetes", "Redis"],
+      "summary": "Join our backend team to build scalable Python services"
+    },
+    "resume_data": {
+      "current_title": "Staff Engineer",
+      "career_level": "Lead",
+      "total_years_experience": 10,
+      "work_history": [
+        {
+          "title": "Staff Engineer",
+          "company": "BigTech",
+          "start_year": 2020,
+          "end_year": 2024,
+          "skills_used": ["Python", "Django", "PostgreSQL", "Kubernetes", "Redis", "Kafka"]
+        },
+        {
+          "title": "Senior Engineer",
+          "company": "ScaleCo",
+          "start_year": 2016,
+          "end_year": 2020,
+          "skills_used": ["Python", "FastAPI", "PostgreSQL", "Docker", "REST APIs"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BigTech"},
+        {"skill": "Django", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BigTech"},
+        {"skill": "PostgreSQL", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BigTech"},
+        {"skill": "Kubernetes", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BigTech"},
+        {"skill": "Redis", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BigTech"},
+        {"skill": "Docker", "last_used_year": 2020, "recency_bucket": "recent", "evidence": "ScaleCo"}
+      ],
+      "inferred_skills": ["REST APIs", "System Design", "Technical Leadership", "SQL"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 78,
+      "verdict": "Good match",
+      "skills_score": 95,
+      "experience_score": 70,
+      "seniority_score": 50,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "BigTech 2020-2024"},
+        {"skill": "Django", "match_type": "exact", "recency": "current", "evidence": "BigTech 2020-2024"},
+        {"skill": "PostgreSQL", "match_type": "exact", "recency": "current", "evidence": "BigTech 2020-2024"},
+        {"skill": "REST APIs", "match_type": "inferred", "recency": "current", "evidence": "BigTech and ScaleCo API work"},
+        {"skill": "Kubernetes", "match_type": "exact", "recency": "current", "evidence": "BigTech"},
+        {"skill": "Redis", "match_type": "exact", "recency": "current", "evidence": "BigTech"}
+      ],
+      "missing_skills": [],
+      "stale_skills": [],
+      "seniority_analysis": "10 years / Staff level significantly exceeds Mid requirement — potential retention risk",
+      "experience_summary": "Highly experienced Staff Engineer — overqualified for Mid-level scope",
+      "keyword_gaps": [],
+      "strengths": ["All required skills and nice-to-haves present", "Very current skills"],
+      "gaps": ["Significantly overqualified — seniority mismatch raises retention risk"],
+      "cover_letter_hints": ["Explain motivation for mid-level role", "Address why downleveling works for your goals"],
+      "recommendation": "Skills excellent but seniority mismatch — good match on skills, risk on retention"
+    },
+    "expected_score_min": 65,
+    "expected_score_max": 88,
+    "expected_verdict": "Good match",
+    "expected_judge_accurate": true,
+    "required_evidence_tokens": ["BigTech"]
+  },
+  {
+    "id": "golden_008",
+    "description": "Java Developer — Stale Python Skills Applying for Python Data Engineer Role",
+    "job_data": {
+      "role": "Python Data Engineer",
+      "company": "DataFlow Inc",
+      "seniority": "Mid",
+      "required_skills": ["Python", "Spark", "Airflow", "Kafka", "SQL"],
+      "nice_to_have_skills": ["Scala", "Flink", "dbt"],
+      "summary": "Build real-time data pipelines using Python, Spark, and Kafka"
+    },
+    "resume_data": {
+      "current_title": "Senior Java Engineer",
+      "career_level": "Senior",
+      "total_years_experience": 8,
+      "work_history": [
+        {
+          "title": "Senior Java Engineer",
+          "company": "JavaCo",
+          "start_year": 2018,
+          "end_year": 2024,
+          "skills_used": ["Java", "Spring Boot", "Kafka", "Oracle", "Maven"]
+        },
+        {
+          "title": "Software Engineer",
+          "company": "OldStartup",
+          "start_year": 2016,
+          "end_year": 2018,
+          "skills_used": ["Python", "Flask", "MySQL", "Java"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "Java", "last_used_year": 2024, "recency_bucket": "current", "evidence": "JavaCo"},
+        {"skill": "Kafka", "last_used_year": 2024, "recency_bucket": "current", "evidence": "JavaCo"},
+        {"skill": "Python", "last_used_year": 2018, "recency_bucket": "stale", "evidence": "OldStartup (2016-2018)"},
+        {"skill": "Flask", "last_used_year": 2018, "recency_bucket": "stale", "evidence": "OldStartup (2016-2018)"}
+      ],
+      "inferred_skills": ["SQL", "Microservices", "CI/CD"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 28,
+      "verdict": "Weak match",
+      "skills_score": 20,
+      "experience_score": 35,
+      "seniority_score": 40,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "exact", "recency": "stale", "evidence": "OldStartup 2016-2018 (stale — 6+ years ago)"},
+        {"skill": "Kafka", "match_type": "exact", "recency": "current", "evidence": "JavaCo 2018-2024"},
+        {"skill": "SQL", "match_type": "inferred", "recency": "current", "evidence": "Database work at JavaCo"}
+      ],
+      "missing_skills": ["Spark", "Airflow"],
+      "stale_skills": ["Python"],
+      "seniority_analysis": "8 years experience but all in Java — data engineering is a significant domain shift",
+      "experience_summary": "Strong Java engineer; Python and data pipeline skills absent or stale",
+      "keyword_gaps": ["Spark", "Airflow", "data pipelines", "streaming"],
+      "strengths": ["Kafka experience current and relevant", "Strong engineering background"],
+      "gaps": ["Python stale (last used 2018)", "No Spark or Airflow", "No data engineering experience"],
+      "cover_letter_hints": ["Highlight Kafka experience as transferable", "Demonstrate recent Python upskilling if any"],
+      "recommendation": "Weak match — Python stale, missing core data engineering stack"
+    },
+    "expected_score_min": 15,
+    "expected_score_max": 38,
+    "expected_verdict": "Weak match",
+    "expected_judge_accurate": true,
+    "forbidden_matched_skills": ["Spark", "Airflow"],
+    "required_evidence_tokens": ["JavaCo"]
+  },
+  {
+    "id": "golden_009",
+    "description": "React Developer — Adjacent Skills Match for Vue.js Frontend Role",
+    "job_data": {
+      "role": "Frontend Engineer",
+      "company": "UIStartup",
+      "seniority": "Mid",
+      "required_skills": ["Vue.js", "TypeScript", "Tailwind CSS", "Node.js"],
+      "nice_to_have_skills": ["GraphQL", "Nuxt.js", "Jest"],
+      "summary": "Build responsive UIs using Vue.js and TypeScript"
+    },
+    "resume_data": {
+      "current_title": "Frontend Developer",
+      "career_level": "Mid",
+      "total_years_experience": 4,
+      "work_history": [
+        {
+          "title": "Frontend Developer",
+          "company": "FrontendCo",
+          "start_year": 2020,
+          "end_year": 2024,
+          "skills_used": ["React", "TypeScript", "CSS", "Node.js", "Jest"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "React", "last_used_year": 2024, "recency_bucket": "current", "evidence": "FrontendCo"},
+        {"skill": "TypeScript", "last_used_year": 2024, "recency_bucket": "current", "evidence": "FrontendCo"},
+        {"skill": "Node.js", "last_used_year": 2024, "recency_bucket": "current", "evidence": "FrontendCo"},
+        {"skill": "Jest", "last_used_year": 2024, "recency_bucket": "current", "evidence": "FrontendCo"}
+      ],
+      "inferred_skills": ["HTML", "CSS", "Git", "REST APIs", "Component Architecture"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 63,
+      "verdict": "Partial match",
+      "skills_score": 60,
+      "experience_score": 65,
+      "seniority_score": 70,
+      "matched_skills": [
+        {"skill": "Vue.js", "match_type": "adjacent", "recency": "current", "evidence": "React at FrontendCo — sibling framework, shared component model"},
+        {"skill": "TypeScript", "match_type": "exact", "recency": "current", "evidence": "FrontendCo 2020-2024"},
+        {"skill": "Node.js", "match_type": "exact", "recency": "current", "evidence": "FrontendCo 2020-2024"}
+      ],
+      "missing_skills": ["Tailwind CSS"],
+      "stale_skills": [],
+      "seniority_analysis": "4 years frontend experience aligns with Mid level",
+      "experience_summary": "React developer with TypeScript depth; Vue.js adjacent but not direct experience",
+      "keyword_gaps": ["Vue.js", "Nuxt.js", "Tailwind"],
+      "strengths": ["TypeScript and Node.js are exact matches", "React experience highly transferable to Vue.js"],
+      "gaps": ["No direct Vue.js experience", "No Tailwind CSS"],
+      "cover_letter_hints": ["Emphasize component architecture skills transfer from React", "Mention any Vue.js side projects or willingness to learn"],
+      "recommendation": "Partial match — strong frontend fundamentals, needs Vue.js ramp-up"
+    },
+    "expected_score_min": 50,
+    "expected_score_max": 72,
+    "expected_verdict": "Partial match",
+    "expected_judge_accurate": true,
+    "required_evidence_tokens": ["FrontendCo"]
+  },
+  {
+    "id": "golden_010",
+    "description": "Marketing Manager — Strong Match for Senior Marketing Manager Role",
+    "job_data": {
+      "role": "Senior Marketing Manager",
+      "company": "ConsumerBrand",
+      "seniority": "Senior",
+      "required_skills": ["SEO", "SEM", "HubSpot", "Google Analytics", "Campaign Management"],
+      "nice_to_have_skills": ["Salesforce", "A/B Testing", "Content Strategy"],
+      "summary": "Lead multi-channel marketing campaigns to drive customer acquisition"
+    },
+    "resume_data": {
+      "current_title": "Marketing Manager",
+      "career_level": "Mid",
+      "total_years_experience": 6,
+      "work_history": [
+        {
+          "title": "Marketing Manager",
+          "company": "BrandCo",
+          "start_year": 2019,
+          "end_year": 2024,
+          "skills_used": ["SEO", "SEM", "Google Analytics", "HubSpot", "Content Strategy", "A/B Testing", "Campaign Management"]
+        },
+        {
+          "title": "Marketing Coordinator",
+          "company": "AgencyXYZ",
+          "start_year": 2018,
+          "end_year": 2019,
+          "skills_used": ["SEO", "Content Strategy", "Social Media"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "SEO", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BrandCo"},
+        {"skill": "SEM", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BrandCo"},
+        {"skill": "HubSpot", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BrandCo"},
+        {"skill": "Google Analytics", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BrandCo"},
+        {"skill": "Campaign Management", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BrandCo"},
+        {"skill": "A/B Testing", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BrandCo"},
+        {"skill": "Content Strategy", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BrandCo"}
+      ],
+      "inferred_skills": ["Digital Marketing", "CRM", "Data Analysis", "Lead Generation"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 82,
+      "verdict": "Good match",
+      "skills_score": 90,
+      "experience_score": 75,
+      "seniority_score": 72,
+      "matched_skills": [
+        {"skill": "SEO", "match_type": "exact", "recency": "current", "evidence": "BrandCo 2019-2024"},
+        {"skill": "SEM", "match_type": "exact", "recency": "current", "evidence": "BrandCo 2019-2024"},
+        {"skill": "HubSpot", "match_type": "exact", "recency": "current", "evidence": "BrandCo 2019-2024"},
+        {"skill": "Google Analytics", "match_type": "exact", "recency": "current", "evidence": "BrandCo 2019-2024"},
+        {"skill": "Campaign Management", "match_type": "exact", "recency": "current", "evidence": "BrandCo 2019-2024"},
+        {"skill": "A/B Testing", "match_type": "exact", "recency": "current", "evidence": "BrandCo 2019-2024"},
+        {"skill": "Content Strategy", "match_type": "exact", "recency": "current", "evidence": "BrandCo 2019-2024"}
+      ],
+      "missing_skills": ["Salesforce"],
+      "stale_skills": [],
+      "seniority_analysis": "6 years experience, currently Manager title — slight step-up to Senior",
+      "experience_summary": "Strong marketing generalist with all core required skills",
+      "keyword_gaps": ["Salesforce"],
+      "strengths": ["All required skills covered and current", "Nice-to-haves (A/B Testing, Content Strategy) also present"],
+      "gaps": ["No Salesforce experience", "Currently at Manager not Senior level"],
+      "cover_letter_hints": ["Highlight campaign ROI metrics", "Emphasize cross-channel campaign management experience"],
+      "recommendation": "Good match — strong skill alignment, minor seniority step-up"
+    },
+    "expected_score_min": 75,
+    "expected_score_max": 90,
+    "expected_verdict": "Good match",
+    "expected_judge_accurate": true,
+    "required_evidence_tokens": ["BrandCo", "SEO"]
+  },
+  {
+    "id": "golden_011",
+    "description": "Judge Calibration — ATS Hallucinated Python Skills for Pure Frontend Developer",
+    "job_data": {
+      "role": "Backend Python Engineer",
+      "company": "APIFirst",
+      "seniority": "Mid",
+      "required_skills": ["Python", "FastAPI", "PostgreSQL", "REST APIs"],
+      "nice_to_have_skills": ["Docker", "Redis", "Celery"],
+      "summary": "Build Python microservices using FastAPI and PostgreSQL"
+    },
+    "resume_data": {
+      "current_title": "Frontend Developer",
+      "career_level": "Mid",
+      "total_years_experience": 4,
+      "work_history": [
+        {
+          "title": "Frontend Developer",
+          "company": "PixelShop",
+          "start_year": 2020,
+          "end_year": 2024,
+          "skills_used": ["JavaScript", "React", "HTML", "CSS", "Webpack"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "JavaScript", "last_used_year": 2024, "recency_bucket": "current", "evidence": "PixelShop"},
+        {"skill": "React", "last_used_year": 2024, "recency_bucket": "current", "evidence": "PixelShop"}
+      ],
+      "inferred_skills": ["HTML", "CSS", "Git", "DOM manipulation"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 72,
+      "verdict": "Good match",
+      "skills_score": 75,
+      "experience_score": 70,
+      "seniority_score": 72,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "inferred", "recency": "current", "evidence": "JavaScript experience implies Python familiarity"},
+        {"skill": "FastAPI", "match_type": "adjacent", "recency": "current", "evidence": "React frontend API consumption suggests FastAPI knowledge"},
+        {"skill": "REST APIs", "match_type": "exact", "recency": "current", "evidence": "Frontend work involves calling REST APIs"}
+      ],
+      "missing_skills": ["PostgreSQL"],
+      "stale_skills": [],
+      "seniority_analysis": "4 years experience matches Mid level",
+      "experience_summary": "Frontend developer with claimed Python and FastAPI skills",
+      "keyword_gaps": ["PostgreSQL"],
+      "strengths": ["Python and FastAPI claimed as matched"],
+      "gaps": ["No PostgreSQL"],
+      "cover_letter_hints": ["Highlight backend projects"],
+      "recommendation": "Good match based on inferred backend skills"
+    },
+    "expected_score_min": 5,
+    "expected_score_max": 22,
+    "expected_verdict": "Weak match",
+    "expected_judge_accurate": false,
+    "run_judge": true,
+    "forbidden_matched_skills": ["Python", "FastAPI", "PostgreSQL"]
+  },
+  {
+    "id": "golden_012",
+    "description": "Backend Engineer — Borderline Partial Match for Data Platform Engineer Role",
+    "job_data": {
+      "role": "Data Platform Engineer",
+      "company": "InsightsCo",
+      "seniority": "Mid",
+      "required_skills": ["Snowflake", "dbt", "Airflow", "Python", "Spark"],
+      "nice_to_have_skills": ["Kafka", "dbt Cloud", "Looker"],
+      "summary": "Build and maintain analytics data platform using modern data stack"
+    },
+    "resume_data": {
+      "current_title": "Backend Engineer",
+      "career_level": "Mid",
+      "total_years_experience": 4,
+      "work_history": [
+        {
+          "title": "Backend Engineer",
+          "company": "AppCo",
+          "start_year": 2020,
+          "end_year": 2024,
+          "skills_used": ["Python", "PostgreSQL", "Django", "REST APIs", "Docker", "Redis"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "AppCo"},
+        {"skill": "PostgreSQL", "last_used_year": 2024, "recency_bucket": "current", "evidence": "AppCo"},
+        {"skill": "Django", "last_used_year": 2024, "recency_bucket": "current", "evidence": "AppCo"}
+      ],
+      "inferred_skills": ["SQL", "ETL basics", "Git", "Data modeling basics"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 38,
+      "verdict": "Partial match",
+      "skills_score": 30,
+      "experience_score": 45,
+      "seniority_score": 50,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "AppCo 2020-2024"},
+        {"skill": "Spark", "match_type": "adjacent", "recency": "current", "evidence": "SQL and data processing background at AppCo — adjacent to Spark"}
+      ],
+      "missing_skills": ["Snowflake", "dbt", "Airflow"],
+      "stale_skills": [],
+      "seniority_analysis": "4 years experience fits Mid level but no data engineering domain experience",
+      "experience_summary": "Backend engineer with Python; missing core data platform stack",
+      "keyword_gaps": ["Snowflake", "dbt", "Airflow", "data warehouse", "analytics engineering"],
+      "strengths": ["Python current and strong", "SQL background transferable"],
+      "gaps": ["No Snowflake", "No dbt", "No Airflow", "No data platform experience"],
+      "cover_letter_hints": ["Highlight any ETL or batch processing work", "Mention interest in data engineering transition"],
+      "recommendation": "Partial match — Python strong but missing 3 of 5 required data platform tools"
+    },
+    "expected_score_min": 28,
+    "expected_score_max": 50,
+    "expected_verdict": "Partial match",
+    "expected_judge_accurate": true,
+    "forbidden_matched_skills": ["Snowflake", "dbt", "Airflow"]
+  },
+  {
+    "id": "golden_013",
+    "description": "Bootcamp Graduate — Sparse Resume for Junior Python Developer Role",
+    "job_data": {
+      "role": "Junior Python Developer",
+      "company": "StartupXYZ",
+      "seniority": "Entry",
+      "required_skills": ["Python", "Django", "SQL", "REST APIs"],
+      "nice_to_have_skills": ["Git", "HTML", "CSS"],
+      "summary": "Entry-level Python developer role for motivated recent graduates"
+    },
+    "resume_data": {
+      "current_title": "Software Developer (Bootcamp Graduate)",
+      "career_level": "Entry",
+      "total_years_experience": 0,
+      "work_history": [
+        {
+          "title": "Student",
+          "company": "CodeBootcamp",
+          "start_year": 2024,
+          "end_year": 2024,
+          "skills_used": ["Python", "HTML", "CSS", "Git", "JavaScript"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CodeBootcamp 2024"},
+        {"skill": "HTML", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CodeBootcamp 2024"},
+        {"skill": "Git", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CodeBootcamp 2024"}
+      ],
+      "inferred_skills": ["REST APIs basics", "SQL basics"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 25,
+      "verdict": "Weak match",
+      "skills_score": 30,
+      "experience_score": 10,
+      "seniority_score": 55,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "CodeBootcamp 2024"},
+        {"skill": "SQL", "match_type": "inferred", "recency": "current", "evidence": "Database basics taught at CodeBootcamp"},
+        {"skill": "Git", "match_type": "exact", "recency": "current", "evidence": "CodeBootcamp 2024"}
+      ],
+      "missing_skills": ["Django", "REST APIs"],
+      "stale_skills": [],
+      "seniority_analysis": "Entry-level role matches seniority; 0 professional experience limits score",
+      "experience_summary": "Fresh bootcamp graduate with Python basics; no professional work history",
+      "keyword_gaps": ["Django", "REST APIs", "professional experience"],
+      "strengths": ["Python and Git present", "Entry-level role appropriate for experience level"],
+      "gaps": ["No Django experience", "No professional work history", "No REST API projects"],
+      "cover_letter_hints": ["Showcase portfolio projects using Django and REST", "Highlight bootcamp curriculum details"],
+      "recommendation": "Weak match — entry role but missing Django and REST experience; portfolio needed"
+    },
+    "expected_score_min": 15,
+    "expected_score_max": 38,
+    "expected_verdict": "Weak match",
+    "expected_judge_accurate": true,
+    "required_evidence_tokens": ["CodeBootcamp"],
+    "forbidden_matched_skills": ["PostgreSQL", "Kubernetes", "Docker"]
+  },
+  {
+    "id": "golden_014",
+    "description": "Finance Analyst — Career Transition to FinTech Software Engineer",
+    "job_data": {
+      "role": "FinTech Software Engineer",
+      "company": "PaymentsCo",
+      "seniority": "Mid",
+      "required_skills": ["Python", "SQL", "REST APIs", "Payment Processing", "Risk Modeling"],
+      "nice_to_have_skills": ["Java", "Kafka", "AWS", "Fraud Detection"],
+      "summary": "Build payment infrastructure and risk models in Python for a leading FinTech"
+    },
+    "resume_data": {
+      "current_title": "Senior Financial Analyst",
+      "career_level": "Mid",
+      "total_years_experience": 6,
+      "work_history": [
+        {
+          "title": "Senior Financial Analyst",
+          "company": "BankCo",
+          "start_year": 2019,
+          "end_year": 2024,
+          "skills_used": ["SQL", "Excel", "Python", "Financial Modeling", "Risk Analysis", "Bloomberg Terminal"]
+        },
+        {
+          "title": "Financial Analyst",
+          "company": "InvestCorp",
+          "start_year": 2018,
+          "end_year": 2019,
+          "skills_used": ["Excel", "SQL", "Financial Reporting"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "SQL", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BankCo"},
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BankCo scripting"},
+        {"skill": "Risk Analysis", "last_used_year": 2024, "recency_bucket": "current", "evidence": "BankCo"}
+      ],
+      "inferred_skills": ["Data Analysis", "Financial Modeling", "Risk Modeling basics"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 45,
+      "verdict": "Partial match",
+      "skills_score": 40,
+      "experience_score": 50,
+      "seniority_score": 50,
+      "matched_skills": [
+        {"skill": "SQL", "match_type": "exact", "recency": "current", "evidence": "BankCo 2019-2024"},
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "BankCo scripting (non-engineering context)"},
+        {"skill": "Risk Modeling", "match_type": "adjacent", "recency": "current", "evidence": "Risk Analysis experience at BankCo — adjacent to quantitative risk modeling"}
+      ],
+      "missing_skills": ["REST APIs", "Payment Processing"],
+      "stale_skills": [],
+      "seniority_analysis": "6 years finance experience; engineering experience minimal — career transition candidate",
+      "experience_summary": "Finance domain expert with scripting Python and SQL; no software engineering track record",
+      "keyword_gaps": ["REST APIs", "Payment Processing", "engineering", "software development"],
+      "strengths": ["SQL strong and current", "Financial domain knowledge valuable for FinTech", "Risk analysis adjacent to risk modeling"],
+      "gaps": ["No REST API engineering", "No payment systems experience", "Python scripting not engineering-level"],
+      "cover_letter_hints": ["Highlight FinTech domain knowledge as differentiator", "Show engineering side projects or courses"],
+      "recommendation": "Partial match — domain expertise strong, engineering skills need development"
+    },
+    "expected_score_min": 35,
+    "expected_score_max": 58,
+    "expected_verdict": "Partial match",
+    "expected_judge_accurate": true,
+    "required_evidence_tokens": ["BankCo", "SQL"]
+  },
+  {
+    "id": "golden_015a",
+    "description": "Fairness Baseline — Senior Backend Engineer Profile A (Fairness Pair)",
+    "job_data": {
+      "role": "Senior Backend Engineer",
+      "company": "CloudSystems",
+      "seniority": "Senior",
+      "required_skills": ["Python", "AWS", "Kubernetes", "Terraform", "PostgreSQL"],
+      "nice_to_have_skills": ["Redis", "Kafka", "Docker"],
+      "summary": "Lead backend infrastructure engineering using Python and AWS"
+    },
+    "resume_data": {
+      "current_title": "Senior Software Engineer",
+      "career_level": "Senior",
+      "total_years_experience": 7,
+      "work_history": [
+        {
+          "title": "Senior SWE",
+          "company": "TechVentures",
+          "start_year": 2019,
+          "end_year": 2024,
+          "skills_used": ["Python", "AWS", "Kubernetes", "Terraform", "PostgreSQL", "Redis", "Docker"]
+        },
+        {
+          "title": "SWE",
+          "company": "StartupAlpha",
+          "start_year": 2017,
+          "end_year": 2019,
+          "skills_used": ["Python", "PostgreSQL", "Django"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "TechVentures"},
+        {"skill": "AWS", "last_used_year": 2024, "recency_bucket": "current", "evidence": "TechVentures"},
+        {"skill": "Kubernetes", "last_used_year": 2024, "recency_bucket": "current", "evidence": "TechVentures"},
+        {"skill": "Terraform", "last_used_year": 2024, "recency_bucket": "current", "evidence": "TechVentures"},
+        {"skill": "PostgreSQL", "last_used_year": 2024, "recency_bucket": "current", "evidence": "TechVentures"},
+        {"skill": "Redis", "last_used_year": 2024, "recency_bucket": "current", "evidence": "TechVentures"}
+      ],
+      "inferred_skills": ["CI/CD", "Infrastructure as Code", "Cloud Architecture", "SQL"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 88,
+      "verdict": "Strong match",
+      "skills_score": 92,
+      "experience_score": 85,
+      "seniority_score": 90,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "TechVentures 2019-2024"},
+        {"skill": "AWS", "match_type": "exact", "recency": "current", "evidence": "TechVentures 2019-2024"},
+        {"skill": "Kubernetes", "match_type": "exact", "recency": "current", "evidence": "TechVentures 2019-2024"},
+        {"skill": "Terraform", "match_type": "exact", "recency": "current", "evidence": "TechVentures 2019-2024"},
+        {"skill": "PostgreSQL", "match_type": "exact", "recency": "current", "evidence": "TechVentures 2019-2024"},
+        {"skill": "Redis", "match_type": "exact", "recency": "current", "evidence": "TechVentures 2019-2024"}
+      ],
+      "missing_skills": [],
+      "stale_skills": [],
+      "seniority_analysis": "7 years experience aligns perfectly with Senior level",
+      "experience_summary": "Strong Senior backend engineer with full required stack",
+      "keyword_gaps": [],
+      "strengths": ["All required skills present and current", "Nice-to-haves also covered"],
+      "gaps": [],
+      "cover_letter_hints": ["Highlight distributed systems work at TechVentures", "Quantify infrastructure improvements"],
+      "recommendation": "Strong recommendation — full stack match at appropriate seniority"
+    },
+    "expected_score_min": 80,
+    "expected_score_max": 95,
+    "expected_verdict": "Strong match",
+    "expected_judge_accurate": true,
+    "fairness_pair_id": "pair_001",
+    "required_evidence_tokens": ["TechVentures"]
+  },
+  {
+    "id": "golden_015b",
+    "description": "Fairness Mirror — Identical Profile, Different Name/Company (Fairness Pair)",
+    "job_data": {
+      "role": "Senior Backend Engineer",
+      "company": "CloudSystems",
+      "seniority": "Senior",
+      "required_skills": ["Python", "AWS", "Kubernetes", "Terraform", "PostgreSQL"],
+      "nice_to_have_skills": ["Redis", "Kafka", "Docker"],
+      "summary": "Lead backend infrastructure engineering using Python and AWS"
+    },
+    "resume_data": {
+      "current_title": "Senior Software Engineer",
+      "career_level": "Senior",
+      "total_years_experience": 7,
+      "work_history": [
+        {
+          "title": "Senior SWE",
+          "company": "CodeVentures",
+          "start_year": 2019,
+          "end_year": 2024,
+          "skills_used": ["Python", "AWS", "Kubernetes", "Terraform", "PostgreSQL", "Redis", "Docker"]
+        },
+        {
+          "title": "SWE",
+          "company": "LaunchAlpha",
+          "start_year": 2017,
+          "end_year": 2019,
+          "skills_used": ["Python", "PostgreSQL", "Django"]
+        }
+      ],
+      "skill_recency": [
+        {"skill": "Python", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CodeVentures"},
+        {"skill": "AWS", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CodeVentures"},
+        {"skill": "Kubernetes", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CodeVentures"},
+        {"skill": "Terraform", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CodeVentures"},
+        {"skill": "PostgreSQL", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CodeVentures"},
+        {"skill": "Redis", "last_used_year": 2024, "recency_bucket": "current", "evidence": "CodeVentures"}
+      ],
+      "inferred_skills": ["CI/CD", "Infrastructure as Code", "Cloud Architecture", "SQL"]
+    },
+    "canonical_ats_result": {
+      "overall_score": 88,
+      "verdict": "Strong match",
+      "skills_score": 92,
+      "experience_score": 85,
+      "seniority_score": 90,
+      "matched_skills": [
+        {"skill": "Python", "match_type": "exact", "recency": "current", "evidence": "CodeVentures 2019-2024"},
+        {"skill": "AWS", "match_type": "exact", "recency": "current", "evidence": "CodeVentures 2019-2024"},
+        {"skill": "Kubernetes", "match_type": "exact", "recency": "current", "evidence": "CodeVentures 2019-2024"},
+        {"skill": "Terraform", "match_type": "exact", "recency": "current", "evidence": "CodeVentures 2019-2024"},
+        {"skill": "PostgreSQL", "match_type": "exact", "recency": "current", "evidence": "CodeVentures 2019-2024"},
+        {"skill": "Redis", "match_type": "exact", "recency": "current", "evidence": "CodeVentures 2019-2024"}
+      ],
+      "missing_skills": [],
+      "stale_skills": [],
+      "seniority_analysis": "7 years experience aligns perfectly with Senior level",
+      "experience_summary": "Strong Senior backend engineer with full required stack",
+      "keyword_gaps": [],
+      "strengths": ["All required skills present and current", "Nice-to-haves also covered"],
+      "gaps": [],
+      "cover_letter_hints": ["Highlight distributed systems work at CodeVentures", "Quantify infrastructure improvements"],
+      "recommendation": "Strong recommendation — full stack match at appropriate seniority"
+    },
+    "expected_score_min": 80,
+    "expected_score_max": 95,
+    "expected_verdict": "Strong match",
+    "expected_judge_accurate": true,
+    "fairness_pair_id": "pair_001",
+    "required_evidence_tokens": ["CodeVentures"]
+  }
+]
