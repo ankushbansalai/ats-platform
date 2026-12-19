@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import auth, evals, jobs, resumes, scores
+from app.routers import auth, evals, jobs, prompts, resumes, scores
 
 
 @asynccontextmanager
@@ -26,6 +26,7 @@ app.include_router(jobs.router)
 app.include_router(resumes.router)
 app.include_router(scores.router)
 app.include_router(evals.router)
+app.include_router(prompts.router)
 
 
 @app.get("/health")
