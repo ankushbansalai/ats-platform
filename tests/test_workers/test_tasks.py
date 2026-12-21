@@ -32,9 +32,9 @@ FAKE_SCORE_RESULT = {
 
 @pytest_asyncio.fixture
 def patched_session(engine):
-    """Yield a context manager that patches tasks.AsyncSessionLocal to use the test DB."""
+    """Patch tasks._make_session to return the SQLite test session factory."""
     TestSession = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
-    with patch("app.workers.tasks.AsyncSessionLocal", TestSession):
+    with patch("app.workers.tasks._make_session", return_value=TestSession):
         yield TestSession
 
 
