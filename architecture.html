@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATS Platform — Architecture</title>
+<style>
+  :root {
+    --bg:#0f1117;--surface:#1a1d27;--surface2:#22263a;--border:#2e3450;
+    --accent:#5b8dee;--accent2:#a78bfa;--accent3:#34d399;--accent4:#f97316;
+    --accent5:#f43f5e;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+    --yellow:#fbbf24;--teal:#2dd4bf;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;display:flex;min-height:100vh;}
+  .sidebar{width:220px;min-width:220px;background:var(--surface);border-right:1px solid var(--border);padding:24px 0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;}
+  .sidebar-logo{padding:0 20px 24px;font-size:14px;font-weight:700;color:var(--text);border-bottom:1px solid var(--border);margin-bottom:16px;}
+  .sidebar-logo span{color:var(--accent);}
+  .sidebar-logo small{display:block;font-size:10px;color:var(--text3);font-weight:400;margin-top:2px;}
+  .nav-group{margin-top:14px;}
+  .nav-label{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--text3);padding:0 20px 8px;text-transform:uppercase;}
+  .nav-item{display:block;padding:8px 20px;cursor:pointer;font-size:13px;color:var(--text2);border-left:3px solid transparent;transition:all .15s;}
+  .nav-item:hover{background:var(--surface2);color:var(--text);}
+  .nav-item.active{background:var(--surface2);color:var(--accent);border-left-color:var(--accent);font-weight:600;}
+  .main{margin-left:220px;padding:28px 32px;flex:1;}
+  .section{display:none;}.section.active{display:block;}
+  h1{font-size:24px;font-weight:700;margin-bottom:4px;}
+  h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px;}
+  .subtitle{font-size:13px;color:var(--text2);margin-bottom:24px;}
+  .page-header{margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+  p{font-size:13px;color:var(--text2);line-height:1.65;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:16px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;margin:2px;}
+  .tag-blue{background:rgba(91,141,238,.15);color:var(--accent);border:1px solid rgba(91,141,238,.3);}
+  .tag-green{background:rgba(52,211,153,.15);color:var(--accent3);border:1px solid rgba(52,211,153,.3);}
+  .tag-orange{background:rgba(249,115,22,.15);color:var(--accent4);border:1px solid rgba(249,115,22,.3);}
+  .tag-purple{background:rgba(167,139,250,.15);color:var(--accent2);border:1px solid rgba(167,139,250,.3);}
+  .tag-red{background:rgba(244,63,94,.15);color:var(--accent5);border:1px solid rgba(244,63,94,.3);}
+  .tag-yellow{background:rgba(251,191,36,.15);color:var(--yellow);border:1px solid rgba(251,191,36,.3);}
+  .insight{background:rgba(91,141,238,.07);border:1px solid rgba(91,141,238,.25);border-radius:8px;padding:14px 16px;margin-top:12px;}
+  .insight-title{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+  .decision{background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.25);border-radius:8px;padding:14px 16px;margin-top:12px;}
+  .decision-title{font-size:10px;font-weight:700;color:var(--accent2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+  .pmlearn{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.25);border-radius:8px;padding:14px 16px;margin-top:12px;}
+  .pmlearn-title{font-size:10px;font-weight:700;color:var(--accent3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+  code{font-family:monospace;font-size:11px;background:var(--surface2);padding:1px 5px;border-radius:3px;color:var(--accent2);}
+  pre{font-family:monospace;font-size:11px;background:var(--bg);padding:12px;border-radius:6px;overflow-x:auto;color:var(--text2);line-height:1.6;}
+  ul{padding-left:18px;}li{font-size:12px;color:var(--text2);line-height:1.75;}
+  .flow-step{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;}
+  .step-num{min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+  .step-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;}
+  .step-desc{font-size:12px;color:var(--text2);}
+  .db-table{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px;}
+  .db-th{background:var(--surface2);padding:7px 12px;font-size:11px;font-weight:700;color:var(--text);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;}
+  .db-row{padding:5px 12px;border-bottom:1px solid rgba(46,52,80,.4);display:flex;gap:8px;align-items:center;font-size:11px;}
+  .db-row:last-child{border-bottom:none;}
+  .col-n{font-family:monospace;color:var(--text);min-width:150px;font-weight:600;}
+  .col-t{color:var(--text3);min-width:85px;font-family:monospace;}
+  .col-note{color:var(--text2);}
+  .pk{background:rgba(251,191,36,.2);color:var(--yellow);border-radius:3px;padding:1px 4px;font-size:9px;font-weight:700;}
+  .fk{background:rgba(91,141,238,.2);color:var(--accent);border-radius:3px;padding:1px 4px;font-size:9px;font-weight:700;}
+  .stat-tile{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+  .stat-num{font-size:26px;font-weight:800;}
+  .stat-label{font-size:10px;color:var(--text3);margin-top:2px;}
+  .roadmap-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);}
+  .roadmap-item:last-child{border-bottom:none;}
+  .r-status{min-width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px;}
+  .r-done{background:var(--accent3);color:#000;}
+  .r-next{background:var(--accent);color:#fff;}
+  .r-planned{background:var(--surface2);border:1px solid var(--border);color:var(--text3);}
+  .r-title{font-size:13px;font-weight:700;color:var(--text);}
+  .r-desc{font-size:12px;color:var(--text2);margin-top:2px;}
+
+  /* Architecture diagram */
+  .arch-wrap{position:relative;overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);}
+  .arch-inner{position:relative;width:1060px;height:730px;}
+  .abox{position:absolute;border-radius:8px;padding:8px 11px;}
+  .abox-title{font-size:12px;font-weight:700;line-height:1.3;}
+  .abox-sub{font-size:10px;line-height:1.4;margin-top:2px;}
+  .abox-tags{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px;}
+  /* box types */
+  .ab-ui{background:rgba(91,141,238,.12);border:1px solid rgba(91,141,238,.4);}
+  .ab-ui .abox-title{color:#5b8dee;}
+  .ab-api{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.4);}
+  .ab-api .abox-title{color:#a78bfa;}
+  .ab-queue{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);}
+  .ab-queue .abox-title{color:#fbbf24;}
+  .ab-worker{background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.4);}
+  .ab-worker .abox-title{color:#f97316;}
+  .ab-ext{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.4);}
+  .ab-ext .abox-title{color:#f43f5e;}
+  .ab-db{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);}
+  .ab-db .abox-title{color:#34d399;}
+  .ab-teal{background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.4);}
+  .ab-teal .abox-title{color:#2dd4bf;}
+  .ab-eval{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.4);}
+  .ab-eval .abox-title{color:#a78bfa;}
+  .ab-winner{background:rgba(167,139,250,.18);border:2px solid rgba(167,139,250,.6);}
+  .ab-winner .abox-title{color:#a78bfa;}
+
+  /* legend */
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);}
+  .legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-logo">ATS <span>Platform</span><small>Architecture Reference</small></div>
+  <div class="nav-label">Overview</div>
+  <div class="nav-item active" onclick="show('overview')">Integrated System</div>
+  <div class="nav-item" onclick="show('containers')">Docker Services</div>
+  <div class="nav-label nav-group">Core Flows</div>
+  <div class="nav-item" onclick="show('scoring')">Scoring Pipeline</div>
+  <div class="nav-item" onclick="show('async')">Async Task Queue</div>
+  <div class="nav-item" onclick="show('auth')">Auth Flow</div>
+  <div class="nav-label nav-group">Eval System</div>
+  <div class="nav-item" onclick="show('evals')">LLM-as-Judge</div>
+  <div class="nav-item" onclick="show('abtesting')">A/B Experiments</div>
+  <div class="nav-item" onclick="show('statsig')">Statistical Significance</div>
+  <div class="nav-label nav-group">Reference</div>
+  <div class="nav-item" onclick="show('datamodel')">Data Model</div>
+  <div class="nav-item" onclick="show('decisions')">Design Decisions</div>
+  <div class="nav-item" onclick="show('roadmap')">Eval Roadmap</div>
+  <div class="nav-item" onclick="show('testing')">Test Architecture</div>
+</nav>
+
+<main class="main">
+
+<!-- ================================================================ OVERVIEW -->
+<div id="sec-overview" class="section active">
+  <div class="page-header">
+    <h1>ATS Platform — Integrated Architecture</h1>
+    <p class="subtitle">All components in a single flow. The scoring pipeline and eval+experiment loop are connected — experiments improve the prompts that future scores use.</p>
+  </div>
+
+  <div class="arch-wrap">
+    <div class="arch-inner">
+
+      <!-- ── BACKGROUND BANDS ── -->
+      <div style="position:absolute;top:0;left:0;right:0;height:258px;background:rgba(91,141,238,.035);border-bottom:1px dashed rgba(91,141,238,.25);border-radius:12px 12px 0 0;"></div>
+      <div style="position:absolute;top:258px;left:0;right:0;bottom:0;background:rgba(249,115,22,.03);border-radius:0 0 12px 12px;"></div>
+
+      <!-- ── SECTION LABELS ── -->
+      <div style="position:absolute;top:7px;left:16px;font-size:9px;font-weight:700;letter-spacing:.12em;color:#5b8dee;text-transform:uppercase;opacity:.9;">SCORING PIPELINE</div>
+      <div style="position:absolute;top:265px;left:16px;font-size:9px;font-weight:700;letter-spacing:.12em;color:#f97316;text-transform:uppercase;opacity:.9;">EVAL + EXPERIMENT FEEDBACK LOOP &nbsp;—&nbsp; triggered after every completed score</div>
+
+      <!-- ═══ ROW 1: Scoring Components ═══ -->
+
+      <!-- Streamlit UI -->
+      <div class="abox ab-ui" style="left:20px;top:38px;width:130px;height:52px;">
+        <div class="abox-title">Streamlit UI</div>
+        <div class="abox-sub" style="color:#64748b;">:8501 · recruiter tool</div>
+      </div>
+
+      <!-- FastAPI -->
+      <div class="abox ab-api" style="left:192px;top:30px;width:158px;height:68px;">
+        <div class="abox-title">FastAPI</div>
+        <div class="abox-sub" style="color:#64748b;">:8000</div>
+        <div class="abox-sub" style="color:#a78bfa;margin-top:3px;font-size:9px;font-weight:600;">assigns A/B variant<br>hash(score_id+exp_id)</div>
+      </div>
+
+      <!-- Redis -->
+      <div class="abox ab-queue" style="left:393px;top:38px;width:118px;height:52px;">
+        <div class="abox-title">Redis</div>
+        <div class="abox-sub" style="color:#64748b;">:6379 · task broker</div>
+      </div>
+
+      <!-- Celery Worker -->
+      <div class="abox ab-worker" style="left:554px;top:38px;width:148px;height:52px;">
+        <div class="abox-title">Celery Worker</div>
+        <div class="abox-sub" style="color:#64748b;">reads prompt version from DB</div>
+      </div>
+
+      <!-- Gemini (External) -->
+      <div class="abox ab-ext" style="left:747px;top:26px;width:293px;height:76px;">
+        <div class="abox-title">Gemini API &nbsp;<span style="font-size:9px;font-weight:400;color:#94a3b8;">gemini-3.5-flash-lite</span></div>
+        <div class="abox-sub" style="color:#64748b;margin-top:1px;">Scoring: 3 sequential calls</div>
+        <div class="abox-tags">
+          <span class="tag tag-blue" style="font-size:9px;">1 · normalize JD</span>
+          <span class="tag tag-purple" style="font-size:9px;">2 · enrich resume</span>
+          <span class="tag tag-green" style="font-size:9px;">3 · score 0–100</span>
+        </div>
+      </div>
+
+      <!-- ═══ ROW 2: PostgreSQL (shared store, full width) ═══ -->
+      <div class="abox ab-db" style="left:192px;top:166px;width:848px;height:62px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div>
+            <div class="abox-title">PostgreSQL :5432 &nbsp;<span style="font-size:9px;font-weight:400;color:#94a3b8;">shared data store — every component reads/writes here</span></div>
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <span class="tag tag-green" style="font-size:9px;">users</span>
+            <span class="tag tag-green" style="font-size:9px;">jobs</span>
+            <span class="tag tag-green" style="font-size:9px;">resumes</span>
+            <span class="tag tag-green" style="font-size:9px;">scores</span>
+            <span class="tag tag-green" style="font-size:9px;">score_variants</span>
+            <span class="tag tag-green" style="font-size:9px;">prompt_versions</span>
+            <span class="tag tag-green" style="font-size:9px;">prompt_experiments</span>
+            <span class="tag tag-green" style="font-size:9px;">eval_results</span>
+            <span class="tag tag-green" style="font-size:9px;">score_feedback</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ROW 3: Eval Branches ═══ -->
+
+      <!-- score_feedback -->
+      <div class="abox ab-teal" style="left:192px;top:316px;width:158px;height:70px;">
+        <div class="abox-title">score_feedback</div>
+        <div class="abox-sub" style="color:#2dd4bf;">👍 / 👎 &nbsp;human rating</div>
+        <div class="abox-sub" style="color:#64748b;margin-top:3px;font-size:9px;">UNIQUE(score_id, user_id)<br>ground truth signal</div>
+      </div>
+
+      <!-- AI Judge (async) -->
+      <div class="abox ab-worker" style="left:393px;top:316px;width:168px;height:70px;">
+        <div class="abox-title">AI Judge (async)</div>
+        <div class="abox-sub" style="color:#64748b;">Redis → Worker → Gemini</div>
+        <div class="abox-sub" style="color:#f97316;margin-top:3px;font-size:9px;">1 LLM call: judge prompt<br>reads job + resume + result</div>
+      </div>
+
+      <!-- eval_results -->
+      <div class="abox ab-teal" style="left:604px;top:316px;width:162px;height:70px;">
+        <div class="abox-title">eval_results</div>
+        <div class="abox-sub" style="color:#2dd4bf;">is_accurate · confidence</div>
+        <div class="abox-sub" style="color:#64748b;margin-top:3px;font-size:9px;">score_assessment<br>judge_model stored</div>
+      </div>
+
+      <!-- Experiment Stats Service -->
+      <div class="abox ab-eval" style="left:813px;top:306px;width:227px;height:90px;">
+        <div class="abox-title">Experiment Stats Service</div>
+        <div class="abox-sub" style="color:#64748b;margin-top:3px;">JOIN eval_results → scores<br>→ score_variants → experiment</div>
+        <div class="abox-sub" style="color:#a78bfa;margin-top:4px;font-size:9px;font-weight:600;">computes per-variant accuracy<br>RUNS Fisher's Exact Test live</div>
+      </div>
+
+      <!-- ═══ ROW 4: Stats output + Conclude ═══ -->
+
+      <!-- p_value output annotation -->
+      <div style="position:absolute;left:813px;top:460px;width:227px;height:60px;background:rgba(167,139,250,.08);border:1px dashed rgba(167,139,250,.4);border-radius:8px;padding:8px 11px;">
+        <div style="font-size:11px;font-weight:700;color:#a78bfa;">Fisher's Exact Test output</div>
+        <div style="font-size:10px;color:#64748b;margin-top:2px;">p_value · is_significant<br>pure Python math.comb · no scipy</div>
+      </div>
+
+      <!-- Conclude Gate -->
+      <div class="abox ab-eval" style="left:604px;top:454px;width:174px;height:76px;border-color:rgba(244,63,94,.5);">
+        <div class="abox-title" style="color:#f43f5e;">POST /conclude — GATED</div>
+        <div class="abox-tags" style="margin-top:5px;">
+          <span class="tag tag-orange" style="font-size:9px;">Gate 1: ≥ min_samples</span>
+          <span class="tag tag-red" style="font-size:9px;">Gate 2: p &lt; 0.05</span>
+        </div>
+        <div class="abox-sub" style="color:#64748b;margin-top:4px;font-size:9px;">422 if either gate fails</div>
+      </div>
+
+      <!-- ═══ ROW 5: Winner / Feedback ═══ -->
+      <div class="abox ab-winner" style="left:255px;top:596px;width:450px;height:60px;">
+        <div class="abox-title">winner_version_id → new baseline prompt</div>
+        <div class="abox-sub" style="color:#a78bfa;margin-top:3px;">stored in prompt_experiments.winner_version_id</div>
+        <div class="abox-sub" style="color:#64748b;font-size:9px;margin-top:2px;">FastAPI reads this for the next experiment's control — the loop closes</div>
+      </div>
+
+      <!-- ═══ SVG ARROWS ═══ -->
+      <svg style="position:absolute;top:0;left:0;width:1060px;height:730px;pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- blue scoring arrows -->
+          <marker id="a-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#5b8dee"/>
+          </marker>
+          <!-- green DB write arrows -->
+          <marker id="a-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#34d399"/>
+          </marker>
+          <!-- gray poll arrows -->
+          <marker id="a-gray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#94a3b8"/>
+          </marker>
+          <!-- orange eval trigger -->
+          <marker id="a-orange" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#f97316"/>
+          </marker>
+          <!-- teal eval flow -->
+          <marker id="a-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#2dd4bf"/>
+          </marker>
+          <!-- purple eval stats / feedback -->
+          <marker id="a-purple" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#a78bfa"/>
+          </marker>
+          <!-- red conclude -->
+          <marker id="a-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#f43f5e"/>
+          </marker>
+        </defs>
+
+        <!-- ── SCORING PIPELINE ARROWS ── -->
+
+        <!-- 1. UI → FastAPI: POST /scores -->
+        <line x1="150" y1="64" x2="192" y2="64" stroke="#5b8dee" stroke-width="1.5" marker-end="url(#a-blue)"/>
+        <text x="171" y="58" font-size="8.5" fill="#5b8dee" text-anchor="middle" font-weight="600">POST /scores</text>
+
+        <!-- 2. FastAPI → Redis: enqueue run_ats_pipeline_task -->
+        <line x1="350" y1="64" x2="393" y2="64" stroke="#5b8dee" stroke-width="1.5" marker-end="url(#a-blue)"/>
+        <text x="371" y="58" font-size="8.5" fill="#5b8dee" text-anchor="middle" font-weight="600">enqueue</text>
+
+        <!-- 3. Redis → Worker: dequeue -->
+        <line x1="511" y1="64" x2="554" y2="64" stroke="#5b8dee" stroke-width="1.5" marker-end="url(#a-blue)"/>
+        <text x="532" y="58" font-size="8.5" fill="#5b8dee" text-anchor="middle" font-weight="600">dequeue</text>
+
+        <!-- 4. Worker → Gemini: 3 LLM calls -->
+        <line x1="702" y1="64" x2="747" y2="64" stroke="#5b8dee" stroke-width="1.5" marker-end="url(#a-blue)"/>
+        <text x="724" y="58" font-size="8.5" fill="#5b8dee" text-anchor="middle" font-weight="600">3 LLM calls</text>
+
+        <!-- 5. FastAPI → Postgres: store Score row + ScoreVariant -->
+        <line x1="271" y1="98" x2="271" y2="166" stroke="#34d399" stroke-width="1.5" marker-end="url(#a-green)"/>
+        <text x="279" y="136" font-size="8.5" fill="#34d399" text-anchor="start">store Score</text>
+        <text x="279" y="148" font-size="8.5" fill="#34d399" text-anchor="start">+ ScoreVariant</text>
+
+        <!-- 6. Gemini → Postgres: write completed result -->
+        <line x1="893" y1="102" x2="893" y2="166" stroke="#34d399" stroke-width="1.5" marker-end="url(#a-green)"/>
+        <text x="901" y="136" font-size="8.5" fill="#34d399" text-anchor="start">write result</text>
+        <text x="901" y="148" font-size="8.5" fill="#34d399" text-anchor="start">(JSONB)</text>
+
+        <!-- 7. Postgres → UI: poll every 3s, return result -->
+        <path d="M 192,197 L 85,197 L 85,90" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#a-gray)"/>
+        <text x="62" y="176" font-size="8.5" fill="#94a3b8" text-anchor="middle">poll</text>
+        <text x="62" y="188" font-size="8.5" fill="#94a3b8" text-anchor="middle">every 3s</text>
+
+        <!-- divider annotation -->
+        <text x="192" y="251" font-size="9" fill="#f97316" font-weight="600">↓ score result available → triggers both eval branches simultaneously</text>
+
+        <!-- ── EVAL TRIGGER ARROWS (from Postgres down) ── -->
+
+        <!-- 8. Postgres → score_feedback (human rates the result) -->
+        <line x1="271" y1="228" x2="271" y2="316" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a-orange)"/>
+        <text x="279" y="273" font-size="8.5" fill="#f97316" text-anchor="start">result shown → 👍/👎</text>
+
+        <!-- 9. Postgres → AI Judge (recruiter clicks "Run Judge") -->
+        <line x1="477" y1="228" x2="477" y2="316" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a-orange)"/>
+        <text x="485" y="273" font-size="8.5" fill="#f97316" text-anchor="start">"Run Judge" button</text>
+
+        <!-- ── EVAL FLOW ARROWS ── -->
+
+        <!-- 10. AI Judge → eval_results -->
+        <line x1="561" y1="351" x2="604" y2="351" stroke="#2dd4bf" stroke-width="1.5" marker-end="url(#a-teal)"/>
+        <text x="582" y="344" font-size="8.5" fill="#2dd4bf" text-anchor="middle">verdict</text>
+
+        <!-- 11. eval_results → Experiment Stats -->
+        <line x1="766" y1="351" x2="813" y2="351" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#a-purple)"/>
+        <text x="789" y="344" font-size="8.5" fill="#a78bfa" text-anchor="middle">feeds stats</text>
+
+        <!-- 12. Experiment Stats → Fisher output annotation (the stats service calls Fisher internally) -->
+        <line x1="926" y1="396" x2="926" y2="460" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#a-purple)"/>
+        <text x="934" y="432" font-size="8.5" fill="#a78bfa" text-anchor="start">computes</text>
+
+        <!-- 13. Fisher output → Conclude Gate -->
+        <line x1="813" y1="490" x2="778" y2="490" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#a-red)"/>
+        <!-- Note: Conclude is at x=604, Fisher output is at x=813, they overlap. Let me reconsider -->
+        <!-- Conclude is at left=604, right=778, center=691 -->
+        <!-- Fisher annotation is at left=813 -->
+        <!-- The arrow should go from Fisher (x=813) LEFT to Conclude (right=778) -->
+        <!-- Actually Conclude is at left=604, right=778. Fisher annotation is at left=813. -->
+        <!-- So arrow: Fisher-left-edge (x=813) → Conclude-right-edge (x=778) going LEFT -->
+
+        <!-- Let me redo: Conclude is at left=604, so its right edge is 604+174=778 -->
+        <!-- Fisher annotation is at left=813 -->
+        <!-- Arrow from (813, 490) going LEFT to (778, 490) -->
+        <!-- That's a short left-pointing arrow. Let me use a curved path instead -->
+        <path d="M 813,490 L 800,490 L 800,490" stroke="#a78bfa" stroke-width="0" fill="none"/>
+        <!-- Actually both boxes exist: Fisher output annotation at left=813, Conclude at left=604 -->
+        <!-- The arrow should show Conclude uses the p_value from Fisher -->
+        <!-- Let me draw from Fisher-annotation to Conclude via an L-shaped path -->
+        <!-- Fisher annotation: left=813, top=460, h=60 → center-left at (813, 490) -->
+        <!-- Conclude: left=604, top=454, h=76, center-right at (778, 492) -->
+        <!-- Arrow: from (813,490) going LEFT to (778,490) BUT this overlaps nothing -->
+        <!-- Let me just use a simple horizontal line from right of Conclude to left of Fisher-annotation -->
+        <line x1="813" y1="492" x2="778" y2="492" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a-purple)"/>
+        <text x="795" y="484" font-size="8.5" fill="#a78bfa" text-anchor="middle">p_value →</text>
+
+        <!-- 14. Conclude → winner (if both gates pass) -->
+        <path d="M 691,530 L 691,572 L 505,572 L 505,596" stroke="#f43f5e" stroke-width="1.5" fill="none" marker-end="url(#a-red)"/>
+        <text x="599" y="566" font-size="8.5" fill="#f43f5e" text-anchor="middle">p &lt; 0.05 AND ≥ min_samples</text>
+
+        <!-- ── FEEDBACK LOOP ARROW (winner → FastAPI) ── -->
+        <!-- Goes: left side of winner (x=255,y=626) → left edge (x=12,y=626) → up (x=12,y=16) → right (x=271,y=16) → down into FastAPI (x=271,y=30) -->
+        <path d="M 255,626 L 12,626 L 12,16 L 271,16 L 271,30" stroke="#a78bfa" stroke-width="2" fill="none" stroke-dasharray="8,4" marker-end="url(#a-purple)"/>
+        <!-- Label along the left vertical segment -->
+        <text x="8" y="440" font-size="9" fill="#a78bfa" text-anchor="middle" font-weight="700" transform="rotate(-90,8,440)">new baseline prompt → FastAPI variant assignment</text>
+        <!-- Label at the top of the feedback arrow -->
+        <text x="140" y="13" font-size="9" fill="#a78bfa" text-anchor="middle" font-weight="600">FEEDBACK LOOP — winner prompt used by FastAPI for next experiment's control</text>
+
+        <!-- ── ANNOTATION: score_feedback stores in Postgres too ── -->
+        <path d="M 271,386 L 271,410 L 271,420" stroke="#2dd4bf" stroke-width="1" fill="none" stroke-dasharray="3,3" marker-end="url(#a-teal)"/>
+        <text x="192" y="420" font-size="8" fill="#2dd4bf" opacity=".7">→ Postgres</text>
+
+        <!-- ── ANNOTATION: score_variants is what connects scoring to eval ── -->
+        <!-- Show score_variants as a mini label below FastAPI box -->
+        <rect x="192" y="104" width="120" height="16" rx="3" fill="rgba(167,139,250,.12)" stroke="rgba(167,139,250,.3)" stroke-width="1"/>
+        <text x="252" y="115" font-size="8" fill="#a78bfa" text-anchor="middle" font-weight="600">ScoreVariant written to DB</text>
+
+      </svg>
+
+      <!-- ── STEP NUMBERS (overlay on arrows) ── -->
+      <div style="position:absolute;left:155px;top:55px;width:16px;height:16px;background:#5b8dee;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;">1</div>
+      <div style="position:absolute;left:356px;top:55px;width:16px;height:16px;background:#5b8dee;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;">2</div>
+      <div style="position:absolute;left:517px;top:55px;width:16px;height:16px;background:#5b8dee;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;">3</div>
+      <div style="position:absolute;left:709px;top:55px;width:16px;height:16px;background:#5b8dee;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;">4</div>
+      <div style="position:absolute;left:264px;top:260px;width:16px;height:16px;background:#f97316;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;">5</div>
+      <div style="position:absolute;left:469px;top:260px;width:16px;height:16px;background:#f97316;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;">6</div>
+
+    </div><!-- /arch-inner -->
+  </div><!-- /arch-wrap -->
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#5b8dee;"></div>Scoring pipeline</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#34d399;"></div>DB writes (result stored)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#94a3b8;border:1px dashed #94a3b8;"></div>UI poll (GET every 3s)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f97316;"></div>Eval triggers (result available)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2dd4bf;"></div>Human feedback / judge verdict</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#a78bfa;"></div>Experiment stats / stat-sig / feedback loop</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f43f5e;"></div>Conclude gate</div>
+  </div>
+
+  <!-- NUMBERED STEPS EXPLANATION -->
+  <div style="margin-top:20px;" class="grid-2">
+    <div>
+      <h3 style="margin-bottom:10px;">Scoring Pipeline Steps</h3>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(91,141,238,.2);color:#5b8dee;">1</div>
+        <div><div class="step-title">POST /scores → FastAPI assigns A/B variant</div>
+        <div class="step-desc">If a prompt experiment is running: <code>hash(score_id + exp_id) % 100</code> → control or treatment. A <code>ScoreVariant</code> row is written immediately. Deterministic — retrying the same score always gets the same variant.</div></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(91,141,238,.2);color:#5b8dee;">2</div>
+        <div><div class="step-title">FastAPI enqueues run_ats_pipeline_task</div>
+        <div class="step-desc">Score row written to Postgres (status=pending). Task pushed to Redis queue. API returns 202 immediately — no Gemini call yet.</div></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(91,141,238,.2);color:#5b8dee;">3</div>
+        <div><div class="step-title">Celery Worker picks up task</div>
+        <div class="step-desc">Reads ScoreVariant from Postgres to find the assigned PromptVersion. If no experiment: uses <code>ATS_SYSTEM_PROMPT</code> (the hardcoded baseline). Creates a fresh DB session using NullPool (avoids event-loop conflicts).</div></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(91,141,238,.2);color:#5b8dee;">4</div>
+        <div><div class="step-title">3 sequential Gemini calls → result stored</div>
+        <div class="step-desc">normalize JD → enrich resume → score 0–100. Result written to <code>scores.result</code> as JSONB. UI polls <code>GET /scores/{id}</code> every 3s until status=completed.</div></div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:10px;">Eval + Experiment Loop Steps</h3>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(249,115,22,.2);color:#f97316;">5</div>
+        <div><div class="step-title">Human feedback: recruiter clicks 👍 or 👎</div>
+        <div class="step-desc">POST /scores/{id}/feedback → upserts <code>ScoreFeedback</code>. UNIQUE(score_id, user_id) prevents double-voting. This is the highest-quality signal — real domain expertise. Stored separately from AI judge output.</div></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(249,115,22,.2);color:#f97316;">6</div>
+        <div><div class="step-title">AI Judge: "Run Judge" → async Gemini call</div>
+        <div class="step-desc">POST /scores/{id}/judge → enqueues <code>run_judge_task</code>. Same Worker+Gemini infrastructure. Judge reads job, resume, and ATS result — checks score fairness, skill verification, verdict consistency. Stores <code>EvalResult</code> with is_accurate + confidence.</div></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(167,139,250,.2);color:#a78bfa;">→</div>
+        <div><div class="step-title">Experiment Stats: live p_value on every GET</div>
+        <div class="step-desc"><code>get_experiment_stats()</code> JOINs eval_results → scores → score_variants, groups by variant, computes accuracy per variant, then calls <code>_fisher_exact_p(a,b,c,d)</code> inline. p_value and is_significant returned on every <code>GET /prompts/experiments/{id}</code> — you watch significance build as more judges run.</div></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(244,63,94,.2);color:#f43f5e;">→</div>
+        <div><div class="step-title">POST /conclude: 2 hard gates before picking winner</div>
+        <div class="step-desc">Gate 1: both variants must have ≥ min_samples evals (422 if not). Gate 2: p_value must be &lt; 0.05 (422 if not significant). If both pass: <code>winner_version_id</code> set, status=concluded. Winner becomes the new baseline for the next experiment's control.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight" style="margin-top:4px;">
+    <div class="insight-title">The Closed Loop</div>
+    <p>The feedback arrow (purple dashed, left side of diagram) shows <strong>why this is a learning system</strong>: every concluded experiment produces a winner prompt → that winner becomes the control for the next experiment → the system continuously improves the prompt quality driving the scorer. Without this loop, you'd be guessing at which prompt is better. With it, you have statistical proof.</p>
+  </div>
+</div>
+
+<!-- ================================================================ CONTAINERS -->
+<div id="sec-containers" class="section">
+  <div class="page-header"><h1>Docker Services</h1><p class="subtitle">5 containers. Each has a single responsibility.</p></div>
+  <div class="grid-2">
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;color:#a78bfa;margin-bottom:6px;">api — FastAPI :8000</div>
+      <ul><li>Runs <code>uvicorn app.main:app --reload</code></li><li>Runs <code>alembic upgrade head</code> on startup (idempotent)</li><li>Reads <code>DATABASE_URL</code>, <code>REDIS_URL</code>, <code>SECRET_KEY</code>, <code>GEMINI_API_KEY</code> from env</li><li>Waits for <code>db</code> healthcheck (<code>pg_isready</code>) before starting</li></ul>
+      <div class="decision"><div class="decision-title">Why migrations on startup?</div><p>Avoids a separate migration job. Alembic is idempotent — running <code>upgrade head</code> when already at head is a no-op. In production this would move to CI/CD pipeline.</p></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;color:#f97316;margin-bottom:6px;">worker — Celery</div>
+      <ul><li>Same image as api, different entrypoint: <code>celery -A app.workers.celery_app worker</code></li><li>No ports exposed — only reads from Redis queue</li><li>Creates a fresh SQLAlchemy engine per task (NullPool) to avoid cross-event-loop connection reuse</li><li>Runs both <code>run_ats_pipeline_task</code> and <code>run_judge_task</code></li></ul>
+      <div class="decision"><div class="decision-title">Why NullPool?</div><p>Each Celery task calls <code>asyncio.run()</code>, creating a new event loop. A module-level async connection pool binds to the import-time loop — causing <code>RuntimeError: Future attached to different loop</code>. NullPool creates a fresh connection per task (~1ms overhead vs 2000-8000ms task duration).</p></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;color:#fbbf24;margin-bottom:6px;">redis — Redis 7 :6379</div>
+      <ul><li>Doubles as Celery broker AND result backend</li><li>Internal only — not exposed to host in prod</li><li>No persistence in dev (results expire)</li></ul>
+      <div class="insight"><div class="insight-title">Broker vs Result Backend</div><p><strong>Broker</strong>: holds the queue of tasks waiting to run. <strong>Result backend</strong>: stores task return values. Here the API polls Postgres (not Redis) for results — Redis is used just as a broker.</p></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;color:#34d399;margin-bottom:6px;">db — PostgreSQL 16 :5432</div>
+      <ul><li>Healthcheck: <code>pg_isready</code> — api and worker wait until healthy</li><li>JSONB columns for <code>parsed_data</code>, <code>enriched_data</code>, <code>result</code></li><li>UUID primary keys — prevents enumeration attacks on <code>GET /scores/{id}</code></li></ul>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;color:#5b8dee;margin-bottom:6px;">ui — Streamlit :8501</div>
+      <ul><li>Calls <code>http://api:8000</code> from inside Docker network</li><li>Stores <code>score_result</code> in <code>st.session_state</code> after polling completes — results persist across rerenders (button clicks trigger reruns)</li><li>JWT token stored in session state after login</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ SCORING -->
+<div id="sec-scoring" class="section">
+  <div class="page-header"><h1>Scoring Pipeline — 3 Gemini Calls</h1><p class="subtitle">Every score runs three sequential Gemini calls. Each builds on the previous. Chaining ensures the job and resume use the same skill taxonomy.</p></div>
+  <div class="grid-2">
+    <div>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(91,141,238,.2);color:#5b8dee;">1</div>
+        <div><div class="step-title">Skill Normalization — job_parser.py</div>
+        <div class="step-desc">Raw JD text → structured JSON. Normalizes "React.js", "ReactJS", "React" to one canonical form. Extracts required skills, nice-to-haves, years of experience, role level, industry.</div>
+        <pre>input:  job.raw_text
+output: job.parsed_data (JSONB)
+        { required_skills, nice_to_have,
+          years_experience, role_level }</pre></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(167,139,250,.2);color:#a78bfa;">2</div>
+        <div><div class="step-title">Resume Enrichment — resume_enricher.py</div>
+        <div class="step-desc">Raw resume text → structured JSON using the same skill taxonomy from step 1. Without chaining, Gemini would use different names for the same skill (e.g., job says "TypeScript", resume says "TS").</div>
+        <pre>input:  resume.raw_text + job.parsed_data
+output: resume.enriched_data (JSONB)
+        { skills, experience_years,
+          role_history, education }</pre></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="background:rgba(52,211,153,.2);color:#34d399;">3</div>
+        <div><div class="step-title">Weighted Scoring — ats_scorer.py</div>
+        <div class="step-desc">Compares normalized job requirements against enriched resume. Uses the assigned prompt version (from experiment variant, or baseline). Produces 0–100 score, verdict, and skill gap analysis.</div>
+        <pre>input:  job.parsed_data + resume.enriched_data
+        + ats_system_prompt (variant or baseline)
+output: score.result (JSONB)
+        { overall_score, verdict,
+          matched_skills, missing_skills }</pre></div>
+      </div>
+    </div>
+    <div>
+      <div class="insight">
+        <div class="insight-title">Why 3 calls, not 1?</div>
+        <p>A single "score this resume" prompt is brittle — the model must normalize, enrich, and reason in one shot, often producing inconsistent skill names. Chaining ensures the job and resume use identical taxonomy before comparison. This mirrors LangChain's sequential chains: decompose complex LLM tasks into smaller, verifiable steps.</p>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Retry Logic</div>
+        <div class="flow-step" style="margin-bottom:8px;">
+          <div class="step-num" style="background:rgba(249,115,22,.2);color:#f97316;font-size:10px;">503</div>
+          <div><div class="step-title">Service Unavailable</div><div class="step-desc">Exponential backoff inside <code>gemini.py</code>: 1s → 2s → 4s → 8s, max 4 retries.</div></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num" style="background:rgba(244,63,94,.2);color:#f43f5e;font-size:10px;">429</div>
+          <div><div class="step-title">Rate Limited</div><div class="step-desc">Celery task retries with 30s countdown: <code>self.retry(exc=exc, countdown=30)</code>. Max 3 Celery retries.</div></div>
+        </div>
+        <div class="decision"><div class="decision-title">Two-level retry strategy</div><p>Inner retry (gemini.py) handles transient blips. Outer retry (Celery) handles capacity issues lasting longer than a few seconds. Payment processors use the same pattern.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ ASYNC -->
+<div id="sec-async" class="section">
+  <div class="page-header"><h1>Async Task Queue</h1><p class="subtitle">The API never blocks on Gemini. Tasks are enqueued and polled.</p></div>
+  <div class="grid-2">
+    <div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(91,141,238,.2);color:#5b8dee;">1</div><div><div class="step-title">POST /scores → 202 Accepted</div><div class="step-desc">Score row created (pending). Experiment variant assigned (if running). Task enqueued. Response returns immediately with score_id — no Gemini call yet.</div></div></div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(249,115,22,.2);color:#f97316;">2</div><div><div class="step-title">Celery Worker picks up task</div><div class="step-desc">Fresh DB session (NullPool). Sets status=processing. Reads prompt version. Runs 3-call pipeline. Writes result. Sets status=completed.</div></div></div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(52,211,153,.2);color:#34d399;">3</div><div><div class="step-title">UI polls GET /scores/{id}</div><div class="step-desc">Every 3s. Returns 200 with result once status=completed. Result stored in <code>st.session_state</code> — persists across Streamlit rerenders (button clicks). Rendered outside the polling loop so it stays visible.</div></div></div>
+    </div>
+    <div>
+      <div class="insight"><div class="insight-title">Why polling, not WebSockets?</div><p>WebSockets require persistent connections — problematic in Docker/load-balancer environments with idle timeouts. Polling is stateless, scales easily, and 3s delay is imperceptible for a background job that takes 5–10s. GitHub Actions, Vercel deploys, and Stripe payment intents all use this pattern.</p></div>
+      <div class="pmlearn" style="margin-top:12px;"><div class="pmlearn-title">PM Mental Model</div><p>Accept immediately → process in background → poll for result. This is the foundation of every modern async product. The user gets immediate feedback (job accepted) and eventual consistency (result when ready). The alternative — blocking the HTTP response — fails at scale because Gemini's p99 latency can reach 15–20s.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ AUTH -->
+<div id="sec-auth" class="section">
+  <div class="page-header"><h1>Authentication — JWT</h1><p class="subtitle">Stateless JWT auth. Tokens signed HS256, expire in 30 minutes.</p></div>
+  <div class="grid-2">
+    <div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(91,141,238,.2);color:#5b8dee;">1</div><div><div class="step-title">POST /auth/register</div><div class="step-desc">bcrypt hash (cost factor 12) of password. Plaintext never stored.</div></div></div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(91,141,238,.2);color:#5b8dee;">2</div><div><div class="step-title">POST /auth/token</div><div class="step-desc">Verify via <code>passlib.verify()</code>. Issue JWT: <code>sub=user_id</code>, <code>exp=now+30m</code>, signed with <code>SECRET_KEY</code>.</div></div></div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(91,141,238,.2);color:#5b8dee;">3</div><div><div class="step-title">Secured Routes</div><div class="step-desc"><code>Depends(get_current_user)</code> decodes JWT, queries user. Invalid/expired → 401.</div></div></div>
+    </div>
+    <div>
+      <div class="decision"><div class="decision-title">Why JWT over sessions?</div><p>Sessions require server-side storage (Redis or DB). JWT is stateless — any API instance verifies any token without shared storage. Essential for horizontal scaling. Tradeoff: can't revoke before expiry. 30-minute TTL is acceptable for this internal tool.</p></div>
+      <div class="insight" style="margin-top:12px;"><div class="insight-title">Security posture</div><p>• <code>SECRET_KEY</code> and <code>GEMINI_API_KEY</code> in <code>.env</code>, gitignored, stored as GitHub secrets — never hardcoded<br>• bcrypt hash only — no plaintext recovery<br>• UUID PKs prevent <code>GET /scores/1</code> enumeration</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ EVALS -->
+<div id="sec-evals" class="section">
+  <div class="page-header"><h1>LLM-as-Judge</h1><p class="subtitle">A second Gemini call audits the ATS output. Measurement instrument for prompt quality.</p></div>
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">What the judge checks</div>
+        <div class="flow-step" style="margin-bottom:6px;padding:9px 12px;"><div class="step-num" style="background:rgba(249,115,22,.15);color:#f97316;font-size:14px;">✓</div><div><div class="step-title">Score fairness</div><div class="step-desc">Is 85/100 reasonable for this resume + JD combination?</div></div></div>
+        <div class="flow-step" style="margin-bottom:6px;padding:9px 12px;"><div class="step-num" style="background:rgba(249,115,22,.15);color:#f97316;font-size:14px;">✓</div><div><div class="step-title">Skill verification</div><div class="step-desc">Are "matched_skills" actually present in the resume text?</div></div></div>
+        <div class="flow-step" style="margin-bottom:6px;padding:9px 12px;"><div class="step-num" style="background:rgba(249,115,22,.15);color:#f97316;font-size:14px;">✓</div><div><div class="step-title">Missing skill validation</div><div class="step-desc">Are "missing_skills" genuinely absent from the resume?</div></div></div>
+        <div class="flow-step" style="padding:9px 12px;"><div class="step-num" style="background:rgba(249,115,22,.15);color:#f97316;font-size:14px;">✓</div><div><div class="step-title">Verdict consistency</div><div class="step-desc">Is "Strong Match" consistent with a score of 85?</div></div></div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Judge Output</div>
+        <pre>{
+  "is_accurate": true,
+  "score_assessment": "correct",
+  "confidence": 0.92,
+  "matched_skills_verified": true,
+  "reasoning": "The resume shows 5 years of...",
+  "suggested_score_range": { "min": 80, "max": 90 }
+}</pre>
+      </div>
+    </div>
+    <div>
+      <div class="insight"><div class="insight-title">Why this matters</div><p>Without a judge, you can't know if your ATS is getting better or worse as you iterate on prompts. The judge is the <strong>measurement instrument</strong>. Every serious LLM system (OpenAI eval harness, Constitutional AI, Cohere self-evaluation) has this pattern.</p></div>
+      <div class="decision" style="margin-top:12px;"><div class="decision-title">Limitation: same model judging itself</div><p>Gemini judging Gemini's output inherits the same failure modes. This is improvement #6 on the roadmap: cross-model judge. For now, consistent biases still reveal <em>relative</em> quality differences between prompt versions — which is what A/B testing needs.</p></div>
+      <div class="pmlearn" style="margin-top:12px;"><div class="pmlearn-title">PM Learning</div><p>The eval system is what enables you to say "prompt v2 is 15% more accurate than v1" with statistical backing. Without it, every prompt change is a guess. This is equivalent to a data analyst who can run experiments vs. one making decisions from intuition.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ A/B -->
+<div id="sec-abtesting" class="section">
+  <div class="page-header"><h1>A/B Prompt Experiments</h1><p class="subtitle">Test two prompt versions. Deterministic hash assignment. Statistical gates before concluding.</p></div>
+  <div class="grid-2">
+    <div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(251,191,36,.2);color:#fbbf24;">1</div><div><div class="step-title">Create experiment</div><div class="step-desc">POST /prompts/experiments — specify control_version_id, treatment_version_id, traffic_split (0.5), min_samples (10).</div></div></div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(251,191,36,.2);color:#fbbf24;">2</div><div><div class="step-title">Variant assignment (deterministic hash)</div><div class="step-desc"><code>hash(score_id + experiment_id) % 100 &lt; 50</code> → treatment. Same score_id always gets same variant (retry-safe). No DB round-trip needed.</div></div></div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(251,191,36,.2);color:#fbbf24;">3</div><div><div class="step-title">Scores accumulate</div><div class="step-desc">As recruiters submit jobs, each score is tagged to the experiment variant. Judges run on each score. EvalResults link back through ScoreVariants to the experiment.</div></div></div>
+      <div class="flow-step"><div class="step-num" style="background:rgba(251,191,36,.2);color:#fbbf24;">4</div><div><div class="step-title">POST /conclude — statistically gated</div><div class="step-desc">Two hard gates: min samples + p &lt; 0.05. 422 if either fails. Winner set when both pass. Winner becomes control for next experiment.</div></div></div>
+    </div>
+    <div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">GET /experiments/{id} — Live Stats</div>
+        <pre>{
+  "control":   { "total": 25, "n_accurate": 18, "accuracy": 0.72 },
+  "treatment": { "total": 23, "n_accurate": 19, "accuracy": 0.83 },
+  "p_value": 0.038,
+  "is_significant": true,
+  "status": "running"
+}</pre>
+        <p style="font-size:11px;color:var(--text3);margin-top:8px;">p_value is recomputed live on every GET by calling <code>_fisher_exact_p()</code> inline in <code>get_experiment_stats()</code>.</p>
+      </div>
+      <div class="insight" style="margin-top:12px;"><div class="insight-title">Why deterministic hash?</div><p>Airbnb, Google Optimize, and LaunchDarkly all use deterministic hash-based bucketing. The hash input is <code>score_id + experiment_id</code>. This prevents "peeking" — looking at results partway through and switching to the winning group, which is statistically equivalent to data snooping.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ STAT SIG -->
+<div id="sec-statsig" class="section">
+  <div class="page-header"><h1>Statistical Significance — Fisher's Exact Test</h1><p class="subtitle">Pure Python. No external deps. Guards conclusions against random noise.</p></div>
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">The Contingency Table</div>
+        <pre>              Accurate   Inaccurate   Total
+Control:     a=18       b=7          r1=25
+Treatment:   c=19       d=4          r2=23
+             c1=37      c2=11        n=48
+
+p_value = P(result this extreme or more |
+            H₀: no difference between variants)
+
+Result: p=0.038 &lt; 0.05 → significant</pre>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Two Hard Gates in conclude_experiment()</div>
+        <div class="flow-step" style="margin-bottom:8px;border-color:rgba(249,115,22,.4);padding:10px 12px;">
+          <div class="step-num" style="background:rgba(249,115,22,.2);color:#f97316;font-size:10px;">G1</div>
+          <div><div class="step-title">Min Samples</div><div class="step-desc">Both variants need ≥ min_samples evals. 422: "Control: 1/10, Treatment: 3/10. Collect at least 10 per variant."</div></div>
+        </div>
+        <div class="flow-step" style="border-color:rgba(244,63,94,.4);padding:10px 12px;">
+          <div class="step-num" style="background:rgba(244,63,94,.2);color:#f43f5e;font-size:10px;">G2</div>
+          <div><div class="step-title">Significance</div><div class="step-desc">p_value must be &lt; 0.05. 422: "Not significant (p=0.34). Control: 60%, Treatment: 80%. Collect more data."</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="decision"><div class="decision-title">Why Fisher's Exact, not Chi-square?</div><p>Chi-square is an approximation that's unreliable for small samples (rule of thumb: each cell ≥5). Fisher's Exact calculates the exact probability using the hypergeometric distribution — no approximation. At 10–50 evals per variant, Fisher's is correct; Chi-square is not.</p></div>
+      <div class="pmlearn" style="margin-top:12px;"><div class="pmlearn-title">PM Learning: What p &lt; 0.05 Actually Means</div><p>"If there were truly no difference, we'd see a result this extreme in only 5% of experiments by random chance." It does NOT mean "95% sure treatment is better." Same test used by pharmaceutical trials and Netflix's experimentation platform. Pharma uses p &lt; 0.001 (much stricter) because mistakes kill people.</p></div>
+      <div class="insight" style="margin-top:12px;"><div class="insight-title">The Peeking Problem</div><p>Without the min_samples gate, teams conclude experiments whenever results look good — called "peeking." This produces ~30% false positives even with p &lt; 0.05 as threshold. The gate forces sufficient data collection before looking at significance.</p></div>
+      <div class="insight" style="margin-top:12px;"><div class="insight-title">Pure Python — no scipy</div><p>Uses <code>math.comb()</code> (Python 3.8+) for hypergeometric probabilities. Avoids adding scipy (~30MB) as a dependency just for one function.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ DATA MODEL -->
+<div id="sec-datamodel" class="section">
+  <div class="page-header"><h1>Data Model — 8 Tables</h1><p class="subtitle">3 Alembic migrations. All PKs are UUID. All timestamps are timezone-aware.</p></div>
+  <div class="grid-2">
+    <div>
+      <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;">Migration 0001 — Core</div>
+      <div class="db-table"><div class="db-th">users</div>
+        <div class="db-row"><span class="col-n">id</span><span class="col-t">UUID</span><span class="pk">PK</span></div>
+        <div class="db-row"><span class="col-n">email</span><span class="col-t">VARCHAR</span><span class="col-note">unique, indexed</span></div>
+        <div class="db-row"><span class="col-n">password_hash</span><span class="col-t">VARCHAR</span><span class="col-note">bcrypt</span></div>
+      </div>
+      <div class="db-table"><div class="db-th">jobs</div>
+        <div class="db-row"><span class="col-n">id</span><span class="col-t">UUID</span><span class="pk">PK</span></div>
+        <div class="db-row"><span class="col-n">user_id</span><span class="col-t">UUID</span><span class="fk">FK→users</span></div>
+        <div class="db-row"><span class="col-n">raw_text</span><span class="col-t">TEXT</span></div>
+        <div class="db-row"><span class="col-n">parsed_data</span><span class="col-t">JSONB</span><span class="col-note">Gemini-extracted</span></div>
+      </div>
+      <div class="db-table"><div class="db-th">resumes</div>
+        <div class="db-row"><span class="col-n">id</span><span class="col-t">UUID</span><span class="pk">PK</span></div>
+        <div class="db-row"><span class="col-n">user_id</span><span class="col-t">UUID</span><span class="fk">FK→users</span></div>
+        <div class="db-row"><span class="col-n">raw_text</span><span class="col-t">TEXT</span></div>
+        <div class="db-row"><span class="col-n">enriched_data</span><span class="col-t">JSONB</span><span class="col-note">normalized skills</span></div>
+      </div>
+      <div class="db-table"><div class="db-th">scores &nbsp;<span style="font-size:9px;color:var(--text3);font-weight:400;">central entity — everything links here</span></div>
+        <div class="db-row"><span class="col-n">id</span><span class="col-t">UUID</span><span class="pk">PK</span></div>
+        <div class="db-row"><span class="col-n">job_id, resume_id, user_id</span><span class="col-t">UUID</span><span class="fk">FK</span></div>
+        <div class="db-row"><span class="col-n">status</span><span class="col-t">ENUM</span><span class="col-note">pending/processing/completed/failed</span></div>
+        <div class="db-row"><span class="col-n">result</span><span class="col-t">JSONB</span><span class="col-note">full ATS output</span></div>
+        <div class="db-row"><span class="col-n">task_id</span><span class="col-t">VARCHAR</span><span class="col-note">Celery task ID</span></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;">Migration 0002 — Eval</div>
+      <div class="db-table"><div class="db-th">eval_results</div>
+        <div class="db-row"><span class="col-n">score_id</span><span class="col-t">UUID</span><span class="fk">FK→scores</span></div>
+        <div class="db-row"><span class="col-n">is_accurate</span><span class="col-t">BOOLEAN</span></div>
+        <div class="db-row"><span class="col-n">confidence</span><span class="col-t">FLOAT</span><span class="col-note">0.0–1.0</span></div>
+        <div class="db-row"><span class="col-n">score_assessment</span><span class="col-t">VARCHAR</span><span class="col-note">correct/overscored/underscored</span></div>
+        <div class="db-row"><span class="col-n">judge_model</span><span class="col-t">VARCHAR</span><span class="col-note">which model judged</span></div>
+      </div>
+      <div class="db-table"><div class="db-th">score_feedback</div>
+        <div class="db-row"><span class="col-n">score_id</span><span class="col-t">UUID</span><span class="fk">FK→scores</span></div>
+        <div class="db-row"><span class="col-n">user_id</span><span class="col-t">UUID</span><span class="fk">FK→users</span></div>
+        <div class="db-row"><span class="col-n">is_positive</span><span class="col-t">BOOLEAN</span><span class="col-note">👍/👎</span></div>
+        <div class="db-row" style="font-size:10px;color:var(--text3);">UNIQUE(score_id, user_id)</div>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--text3);margin:12px 0 10px;text-transform:uppercase;letter-spacing:.06em;">Migration 0003 — Prompt Versioning</div>
+      <div class="db-table"><div class="db-th">prompt_versions</div>
+        <div class="db-row"><span class="col-n">name, stage</span><span class="col-t">VARCHAR</span></div>
+        <div class="db-row"><span class="col-n">system_prompt</span><span class="col-t">TEXT</span><span class="col-note">full prompt text</span></div>
+        <div class="db-row"><span class="col-n">is_baseline</span><span class="col-t">BOOLEAN</span></div>
+      </div>
+      <div class="db-table"><div class="db-th">prompt_experiments</div>
+        <div class="db-row"><span class="col-n">control_version_id</span><span class="col-t">UUID</span><span class="fk">FK→prompt_versions</span></div>
+        <div class="db-row"><span class="col-n">treatment_version_id</span><span class="col-t">UUID</span><span class="fk">FK→prompt_versions</span></div>
+        <div class="db-row"><span class="col-n">traffic_split, min_samples</span><span class="col-t">FLOAT/INT</span></div>
+        <div class="db-row"><span class="col-n">winner_version_id</span><span class="col-t">UUID</span><span class="col-note">set when concluded</span></div>
+      </div>
+      <div class="db-table"><div class="db-th">score_variants &nbsp;<span style="font-size:9px;color:var(--text3);">links scoring to experiments</span></div>
+        <div class="db-row"><span class="col-n">score_id</span><span class="col-t">UUID</span><span class="fk">FK→scores</span></div>
+        <div class="db-row"><span class="col-n">experiment_id</span><span class="col-t">UUID</span><span class="fk">FK→prompt_experiments</span></div>
+        <div class="db-row"><span class="col-n">variant</span><span class="col-t">VARCHAR</span><span class="col-note">control | treatment</span></div>
+        <div class="db-row"><span class="col-n">prompt_version_id</span><span class="col-t">UUID</span><span class="fk">FK→prompt_versions</span></div>
+        <div class="db-row" style="font-size:10px;color:var(--text3);">UNIQUE(score_id)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ DECISIONS -->
+<div id="sec-decisions" class="section">
+  <div class="page-header"><h1>Design Decisions</h1><p class="subtitle">The "why" behind every significant architectural choice.</p></div>
+  <div class="grid-2">
+    <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:6px;">JSONB for LLM Output</div><p>Gemini's output schema evolves as we improve prompts. JSONB lets us ship schema changes without migrations. Tradeoff: can't do <code>WHERE result->>'verdict' = 'Strong'</code> efficiently without a GIN index. For v2 at scale, extract queried fields into proper columns.</p></div>
+    <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:6px;">NullPool in Celery Workers</div><p>Each Celery task runs in <code>asyncio.run()</code> which creates a new event loop. A module-level async pool binds to the import-time loop. NullPool creates a fresh connection per task. Overhead: ~1ms. Task duration: 2000–8000ms. The overhead is 0.05%.</p></div>
+    <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:6px;">UUID Primary Keys</div><p>Sequential integer IDs are enumerable — anyone can iterate <code>GET /scores/1, /scores/2</code> to scrape all data. UUIDs are unguessable. Also allows offline ID generation (create UUID before inserting), which simplifies the async task pattern.</p></div>
+    <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:6px;">Deterministic Hash for A/B Variants</div><p>Random assignment would re-assign variants on task retry, causing the same score to run with different prompts. The hash ensures retry safety. Hash outputs are uniformly distributed, so it's statistically equivalent to random assignment.</p></div>
+    <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:6px;">Streamlit Session State for Results</div><p>Streamlit reruns the entire script on any user interaction. Without session state, results disappear when the user clicks 👍. Fix: store <code>score_result</code> in <code>st.session_state</code> after polling completes. Render it from state at the bottom of the page (outside all button blocks).</p></div>
+    <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:6px;">Double-Patching in Router Tests</div><p>The router imports <code>get_experiment_stats</code> at module load time — Python caches the reference. Patching only <code>app.services.prompt_registry.get_experiment_stats</code> doesn't update the router's reference. Rule: patch where it's <strong>used</strong>, not where it's defined.</p></div>
+  </div>
+</div>
+
+<!-- ================================================================ ROADMAP -->
+<div id="sec-roadmap" class="section">
+  <div class="page-header"><h1>Eval System Roadmap</h1><p class="subtitle">8 improvements. Order: measurement validity → ground truth quality → bias → experiment design.</p></div>
+  <div class="card">
+    <div class="roadmap-item"><div class="r-status r-done">✓</div><div class="roadmap-content"><div class="r-title">1. Statistical significance before concluding A/B experiments</div><div class="r-desc">Fisher's Exact Test + min_samples gate. 113 tests passing. <span class="tag tag-green">Done</span></div></div></div>
+    <div class="roadmap-item"><div class="r-status r-next">→</div><div class="roadmap-content"><div class="r-title">2. Scheduled golden dataset regression with alerting</div><div class="r-desc">Run curated test pairs through the live pipeline on a schedule. Alert if accuracy drops &gt;5 points vs baseline. Closes the loop on silent model drift — Gemini's underlying weights can change without announcement.</div></div></div>
+    <div class="roadmap-item"><div class="r-status r-planned">3</div><div class="roadmap-content"><div class="r-title">3. Grow golden dataset from production disagreements</div><div class="r-desc">When judge says accurate but human says 👎, auto-add to golden dataset. Surfaces edge cases the model is confidently wrong about.</div></div></div>
+    <div class="roadmap-item"><div class="r-status r-planned">4</div><div class="roadmap-content"><div class="r-title">4. Outcome tracking (hired/rejected/ghosted)</div><div class="r-desc">The ultimate ground truth. Did the candidate actually get hired? Closes the loop from ATS score → actual hiring decision.</div></div></div>
+    <div class="roadmap-item"><div class="r-status r-planned">5</div><div class="roadmap-content"><div class="r-title">5. Judge calibration curve</div><div class="r-desc">Validate that confidence=0.9 scores are actually accurate 90% of the time. A miscalibrated judge is worse than useless.</div></div></div>
+    <div class="roadmap-item"><div class="r-status r-planned">6</div><div class="roadmap-content"><div class="r-title">6. Cross-model judge</div><div class="r-desc">Use Claude or GPT-4 to judge Gemini's output. Removes same-model bias where Gemini inherits Gemini's failure modes.</div></div></div>
+    <div class="roadmap-item"><div class="r-status r-planned">7</div><div class="roadmap-content"><div class="r-title">7. Bias/fairness eval suite</div><div class="r-desc">Paired resumes identical except for name. Score must be identical. Surfaces gender, ethnicity, and name-based bias in the LLM scorer — a critical compliance requirement.</div></div></div>
+    <div class="roadmap-item"><div class="r-status r-planned">8</div><div class="roadmap-content"><div class="r-title">8. Power analysis in experiment design</div><div class="r-desc">Before starting an experiment, calculate how many samples you need to detect a +5% accuracy improvement at 80% statistical power. Prevents underpowered experiments that can never reach significance.</div></div></div>
+  </div>
+</div>
+
+<!-- ================================================================ TESTING -->
+<div id="sec-testing" class="section">
+  <div class="page-header"><h1>Test Architecture — 113 Tests</h1><p class="subtitle">3 layers. All run without Docker, Postgres, or Gemini API keys.</p></div>
+  <div class="grid-3">
+    <div class="card"><div style="font-size:13px;font-weight:700;color:#5b8dee;margin-bottom:8px;">Unit Tests</div><p>tests/test_services/, tests/evals/</p><ul style="margin-top:8px;"><li>Mock <code>call_gemini()</code> at service boundary</li><li>Test scoring logic, skill normalization, judge verdict parsing</li><li>Golden dataset: 5 curated pairs with expected score ranges</li></ul></div>
+    <div class="card"><div style="font-size:13px;font-weight:700;color:#a78bfa;margin-bottom:8px;">Router Tests</div><p>tests/test_routers/</p><ul style="margin-top:8px;"><li>AsyncClient hitting real FastAPI routes</li><li>SQLite in-memory DB (not Postgres)</li><li>JWT auth tested end-to-end</li><li>Celery tasks mocked — no task execution</li></ul></div>
+    <div class="card"><div style="font-size:13px;font-weight:700;color:#f97316;margin-bottom:8px;">Worker Tests</div><p>tests/test_workers/</p><ul style="margin-top:8px;"><li>Patch <code>_make_session()</code> → inject SQLite session</li><li>Patch <code>run_ats_pipeline()</code> and <code>judge_ats_result()</code></li><li>Test: pending → processing → completed/failed</li></ul></div>
+  </div>
+  <div class="grid-2" style="margin-top:4px;">
+    <div class="insight"><div class="insight-title">SQLite in-memory for speed</div><p>No Docker needed for tests. SQLite is ANSI SQL compatible with Postgres for the operations used. Tradeoff: Postgres-specific JSONB operators can't be tested this way. Not needed currently — JSONB is never queried inside in tests.</p></div>
+    <div class="insight"><div class="insight-title">Double-patching rule</div><p>Patch where it's <strong>used</strong>, not where it's defined. If the router does <code>from app.services.x import foo</code>, patch <code>app.routers.my_router.foo</code>. This is the core insight behind <code>test_conclude_with_significant_winner</code> which patches both the service module AND the router module.</p></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
